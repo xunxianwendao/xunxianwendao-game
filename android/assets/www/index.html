@@ -4,9 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#17140f" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2317130e'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-size='40' fill='%23b28d4b' font-family='KaiTi,serif'%3E%E8%90%AC%3C/text%3E%3C/svg%3E" />
-  <title>万灵当铺 · 文字修仙</title>
-  <meta name="description" content="青石镇，子时。万灵当铺收寿元、气运、记忆与旧物。原著向单机文字修仙当铺经营游戏，含周卡、月卡、终身卡、仙玉充值与升级礼包。" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icon/icon-32.png" />
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/icon/icon-128.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icon/icon-180.png" />
+  <title>寻仙问道 · 文字修仙</title>
+  <meta name="description" content="寻仙问道：青石镇，子时。万灵当铺收寿元、气运、记忆与旧物。单机文字修仙当铺经营游戏，含周卡、月卡、终身卡、仙玉充值与升级礼包。" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -24,12 +26,12 @@
     <div class="title-mist mist-b" aria-hidden="true"></div>
 
     <div class="title-wrap">
-      <p class="title-kicker">青石镇 · 雨夜 · 子时</p>
+      <p class="title-kicker">青石镇 · 问道 · 子时</p>
       <div class="title-lockup">
-        <h1 class="title-name"><span>万灵</span><span>当铺</span></h1>
-        <div class="title-seal" aria-hidden="true"><b>萬靈</b><i>當</i></div>
+        <h1 class="title-name"><span>寻仙</span><span>问道</span></h1>
+        <div class="title-seal" aria-hidden="true"><b>尋仙</b><i>問道</i></div>
       </div>
-      <p class="title-sub">有主之物方可当，契约必偿</p>
+      <p class="title-sub">一灯照夜，万灵入账</p>
       <div class="title-rule"><span></span><i>◆</i><span></span></div>
       <p class="title-copy">青石镇的雨下了七天。第八天夜里，当铺的门被推开了。<br />你叫沈砚，是这间铺子的掌柜。柜上还有一盏灯，和三千因果点的债。</p>
       <div class="title-actions">
@@ -41,11 +43,12 @@
         <button class="title-slot-btn" data-action="show-shop">看铺子</button>
         <button class="title-slot-btn" data-action="replay-cinematic">重看入场</button>
         <button class="title-slot-btn" data-action="open-performance">帧率 / 画质</button>
+        <button class="title-slot-btn" id="btn-audio-title" data-action="toggle-audio">声音：开</button>
       </div>
       <p class="title-hint" id="save-hint">尚无旧账 · 此间事，从今夜起</p>
       <p class="title-meta">单机文字修仙 · 当铺经营 · 自动存档</p>
     </div>
-    <p class="title-vertical" aria-hidden="true">一灯照万灵</p>
+    <p class="title-vertical" aria-hidden="true">一灯照仙途</p>
   </section>
 
   <!-- 游戏主体 -->
@@ -54,8 +57,8 @@
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">萬</div>
         <div class="brand-text">
-          <h2>万灵当铺</h2>
-          <p>青石镇 · 分号</p>
+          <h2>寻仙问道</h2>
+          <p>万灵当铺 · 青石镇</p>
         </div>
       </div>
 
@@ -96,6 +99,7 @@
         <div class="topbar-tools">
           <button class="icon-btn" data-action="open-account" title="账号与存档" aria-label="账号与存档">档</button>
           <button class="icon-btn" data-action="open-performance" title="帧率与画质" aria-label="帧率与画质">帧</button>
+          <button class="icon-btn" data-action="toggle-audio" data-audio-label title="关闭声音" aria-label="关闭声音">声</button>
         </div>
       </header>
       <div class="view" id="view"></div>
@@ -141,6 +145,7 @@
   <script src="js/core/accounts.js"></script>
   <script src="js/core/payments.js"></script>
   <script src="js/core/performance.js"></script>
+  <script src="js/core/audio.js"></script>
   <script src="js/ui/vfx.js"></script>
   <script src="js/vendor/three.min.js"></script>
   <script src="js/ui/shop-scene.js"></script>

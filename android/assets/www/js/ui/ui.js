@@ -17,6 +17,7 @@
   UI.invCat = "all";
   UI.invStatus = "all";
   UI.codexTab = "items";
+  UI.shopTab = "desk";
   UI.rechargeTab = "cards";
   UI.payMethod = "simulation";
   UI.loadedState = null;
@@ -127,7 +128,7 @@
     const s = S();
     $("title-screen").hidden = true;
     $("game-shell").hidden = false;
-    document.title = "第 " + s.day + " 夜 · 万灵当铺";
+    document.title = "第 " + s.day + " 夜 · 寻仙问道";
     renderPlayerCard();
     renderSideShop();
     renderTopbar();
@@ -261,6 +262,8 @@
   function renderView() {
     const el = $("view");
     if (!el) return;
+    const oldShop = $("shop-live-stage");
+    if (oldShop && WLDP.shopScene) WLDP.shopScene.dispose(oldShop);
     let html = "";
     switch (UI.view) {
       case "shop": html = renderShopView(); break;
@@ -272,6 +275,8 @@
       default: html = renderShopView();
     }
     el.innerHTML = html;
+    el.scrollTop = 0;
+    el.dataset.activeView = UI.view;
     if (WLDP.portraits) WLDP.portraits.mountAll(el);
     if (UI.view === "shop" && WLDP.shopScene) {
       WLDP.shopScene.render($("shop-live-stage"));
@@ -345,6 +350,13 @@
       : "门外还有客人，可柜上的时辰已经用完。收铺后，未了的生意只能等明夜。";
 
     return `
+      <div class="shop-tabs" role="tablist" aria-label="当铺界面">
+        <button class="shop-tab${UI.shopTab === "desk" ? " is-active" : ""}" data-action="shop-tab" data-tab="desk">铺面</button>
+        <button class="shop-tab${UI.shopTab === "ledger" ? " is-active" : ""}" data-action="shop-tab" data-tab="ledger">账目</button>
+        <button class="shop-tab${UI.shopTab === "night" ? " is-active" : ""}" data-action="shop-tab" data-tab="night">夜巡</button>
+      </div>
+      <div class="shop-pages" data-shop-page="${UI.shopTab}">
+      <section class="shop-page shop-page-desk${UI.shopTab === "desk" ? " is-active" : ""}">
       <section class="shop-hero">
         <div class="hero-copy">
           <p class="eyebrow">今夜柜台 · ${h(U.timeName(s.actions, s.maxActions))} · 青石镇</p>
@@ -393,6 +405,8 @@
         ${s.customers.length ? s.customers.map(customerCard).join("") : `<div class="empty-state"><span class="glyph">客</span><p>门外无人。也许该去青石镇看看。</p></div>`}
       </div>
 
+      </section>
+      <section class="shop-page shop-page-ledger${UI.shopTab === "ledger" ? " is-active" : ""}">
       <div class="counter-grid">
         <div class="panel">
           <div class="panel-title"><h3>今夜账目</h3><span>第 ${s.day} 夜</span></div>
@@ -426,6 +440,8 @@
         </div>
       </div>
 
+      </section>
+      <section class="shop-page shop-page-night${UI.shopTab === "night" ? " is-active" : ""}">
       <div id="area-section">
         <div class="section-head">
           <h2>夜巡舆图</h2>
@@ -450,6 +466,8 @@
               </button>`;
           }).join("")}
         </div>
+      </div>
+      </section>
       </div>`;
   }
 
@@ -1911,14 +1929,8 @@
     const target = document.querySelector(step.target);
     if (target) {
       target.classList.add("is-tutorial-target");
-      if (!target.closest(".modal-screen")) {
-        const box = target.getBoundingClientRect();
-        if (box.top < 70 || box.bottom > root.innerHeight - 120) {
-          const scroll = () => target.scrollIntoView({ behavior: "smooth", block: "center" });
-          if (root.requestAnimationFrame) root.requestAnimationFrame(scroll);
-          else scroll();
-        }
-      }
+      // 应用式界面不自动滚动页面；教程只做高亮，避免把顶栏滚出视口。
+      if (!target.closest(".modal-screen")) target.getBoundingClientRect();
     }
     const s = S();
     const stepIndex = s.tutorial.step + 1;
@@ -1956,6 +1968,7 @@
     UI.invCat = "all";
     UI.invStatus = "all";
     UI.codexTab = "items";
+    UI.shopTab = "desk";
     UI.rechargeTab = "cards";
     UI.modal = { type: "intro", locked: true };
     UI.saveError = "";
@@ -2134,6 +2147,15 @@
 
       case "replay-cinematic":
         if (WLDP.cinematic) WLDP.cinematic.replay();
+        break;
+
+      case "toggle-audio":
+        if (WLDP.audio) WLDP.audio.toggle();
+        break;
+
+      case "shop-tab":
+        UI.shopTab = el.dataset.tab || "desk";
+        renderView();
         break;
 
       case "open-account":
@@ -2805,8 +2827,8 @@
       UI.view = nav.dataset.view;
       if (UI.modal && !UI.modal.locked) UI.modal = null;
       renderAll();
-      const main = document.querySelector(".main");
-      if (main) main.scrollIntoView({ behavior: "smooth", block: "start" });
+      const view = document.querySelector("#view");
+      if (view) view.scrollTop = 0;
       return;
     }
 
@@ -2827,6 +2849,7 @@
 
   UI.init = function () {
     WLDP.accounts.init();
+    if (WLDP.audio) WLDP.audio.init();
     if (WLDP.payments) UI.payMethod = WLDP.payments.method();
     refreshTitle();
     if (WLDP.cinematic) WLDP.cinematic.maybePlay();

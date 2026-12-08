@@ -83,9 +83,11 @@
     if (overlay) {
       overlay.classList.add("is-leaving");
       const el = overlay;
+      const shopStage = el.querySelector(".cg-shop-stage");
       root.setTimeout(() => {
         el.hidden = true;
         el.classList.remove("is-open", "is-leaving");
+        if (shopStage && WLDP.shopScene) WLDP.shopScene.dispose(shopStage);
         if (playNext && callback) callback();
       }, 520);
     } else if (playNext && callback) {

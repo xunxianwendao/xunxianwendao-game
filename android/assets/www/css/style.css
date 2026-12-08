@@ -1,4 +1,4 @@
-/* =========================================================
+﻿/* =========================================================
    万灵当铺 · 视觉样式
    纸本、松烟、朱砂、旧金
    ========================================================= */
@@ -2255,6 +2255,32 @@ html[data-quality="low"] .vfx-layer { display: none !important; }
 .pay-method.is-active { border-color: rgba(159, 53, 40, .6); color: var(--vermilion); background: rgba(159, 53, 40, .05); }
 
 /* =========================================================
+   水波点击
+   ========================================================= */
+.click-ripple {
+  position: fixed; z-index: 2200; width: 4px; height: 4px; margin: -2px 0 0 -2px;
+  border: 1px solid rgba(229, 203, 150, .9); border-radius: 50%;
+  pointer-events: none; mix-blend-mode: screen;
+  box-shadow: 0 0 8px rgba(212, 165, 85, .55);
+  animation: clickRipple .78s cubic-bezier(.15, .65, .25, 1) forwards;
+}
+.click-ripple::before, .click-ripple::after {
+  content: ""; position: absolute; inset: -2px; border: 1px solid rgba(205, 227, 226, .65);
+  border-radius: 50%; animation: clickRippleInner .68s cubic-bezier(.15, .65, .25, 1) forwards;
+}
+.click-ripple::after { animation-delay: .08s; border-color: rgba(159, 53, 40, .55); }
+.click-ripple.is-strong { border-color: rgba(244, 210, 139, 1); box-shadow: 0 0 16px rgba(226, 171, 92, .7); }
+@keyframes clickRipple {
+  0% { transform: scale(1); opacity: .95; }
+  55% { opacity: .55; }
+  100% { transform: scale(34); opacity: 0; }
+}
+@keyframes clickRippleInner {
+  0% { transform: scale(1); opacity: .9; }
+  100% { transform: scale(8); opacity: 0; }
+}
+
+/* =========================================================
    铺中铺面：当铺页的会动立绘
    ========================================================= */
 .shop-live-panel { position: relative; height: 214px; margin: 0 0 14px; overflow: hidden; border: 1px solid var(--line-strong); background: #0a0806; }
@@ -2506,4 +2532,124 @@ html[data-quality="low"] .story-portrait img { filter: saturate(.8); }
   .shop-showcase-stage { height: 42vh; }
   .shop-stage { --shop-scale: .56; }
   .cg-shop-stage .shop-stage { --shop-scale: .76; }
+}
+
+/* =========================================================
+   寻仙问道 · 应用式固定界面
+   页面不滚动，内容只在应用面板内滚动；手机底部导航。
+   ========================================================= */
+html, body { height: 100%; overflow: hidden !important; overscroll-behavior: none; }
+body { position: relative; }
+.game-shell { height: 100dvh; min-height: 0; overflow: hidden; }
+.sidebar, .main, .journal { height: 100dvh; min-height: 0; }
+.main { display: flex; flex-direction: column; overflow: hidden; }
+.topbar { flex: 0 0 auto; }
+.view { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.view::-webkit-scrollbar { display: none; }
+.view[data-active-view="shop"] { overflow: hidden; display: flex; flex-direction: column; padding-bottom: 12px; }
+.sidebar { overflow-y: auto; scrollbar-width: none; }
+.sidebar::-webkit-scrollbar { display: none; }
+.journal { overflow-y: auto; scrollbar-width: none; }
+.journal::-webkit-scrollbar { display: none; }
+
+.shop-tabs { display: flex; flex: 0 0 auto; gap: 2px; margin: 0 0 10px; padding: 3px; border: 1px solid var(--line); background: rgba(255, 252, 244, .32); width: fit-content; border-radius: 2px; }
+.shop-tab { appearance: none; border: 0; background: transparent; color: var(--muted); font-family: var(--kai); font-size: 12px; letter-spacing: .18em; padding: 7px 22px; cursor: pointer; transition: background .2s, color .2s; }
+.shop-tab:hover { color: var(--ink); }
+.shop-tab.is-active { background: #1c1711; color: #e6d6b8; }
+.shop-pages { flex: 1 1 auto; min-height: 0; display: flex; overflow: hidden; }
+.shop-page { display: none; width: 100%; min-height: 0; }
+.shop-page.is-active { display: flex; }
+.shop-page-desk { flex-direction: column; overflow: hidden; }
+.shop-page-ledger, .shop-page-night { overflow-y: auto; scrollbar-width: none; }
+.shop-page-ledger::-webkit-scrollbar, .shop-page-night::-webkit-scrollbar { display: none; }
+.shop-page-ledger .counter-grid { margin-top: 0; width: 100%; }
+.shop-page-night #area-section { width: 100%; }
+.shop-page-desk .shop-hero { flex: 0 0 auto; }
+.shop-page-desk .shop-live-panel { flex: 0 0 auto; height: 154px; margin-bottom: 10px; }
+.shop-page-desk .old-bai { flex: 0 0 auto; }
+.shop-page-desk .first-night-guide { flex: 0 0 auto; }
+.shop-page-desk .section-head { flex: 0 0 auto; margin: 12px 0 8px; }
+.shop-page-desk .customer-grid { display: flex; flex: 1 1 auto; min-height: 130px; gap: 10px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 0 4px; }
+.shop-page-desk .customer-grid::-webkit-scrollbar { display: none; }
+.shop-page-desk .customer-card { flex: 0 0 min(78vw, 320px); min-width: 0; scroll-snap-align: start; overflow-y: auto; scrollbar-width: none; }
+.shop-page-desk .customer-card::-webkit-scrollbar { display: none; }
+.shop-page-desk .empty-state { flex: 1 0 100%; }
+
+@media (max-width: 960px) {
+  .game-shell { display: block; height: 100dvh; padding: 0 0 58px; box-sizing: border-box; }
+  .sidebar { position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 120; height: 58px; padding: 0 6px; display: block; background: linear-gradient(180deg, #1d1811, #100d09); border-top: 1px solid rgba(178, 141, 75, .3); border-right: 0; border-bottom: 0; box-shadow: 0 -10px 30px rgba(0,0,0,.28); }
+  .brand, .player-card, .side-shop, .side-foot { display: none !important; }
+  .main-nav { display: grid; grid-template-columns: repeat(6, 1fr); width: 100%; height: 100%; gap: 0; margin: 0; }
+  .nav-item { flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 2px 0; border: 0; min-width: 0; color: #a99b83; background: transparent; }
+  .nav-item.is-active { color: #e4c78e; }
+  .nav-item.is-active::before { left: 26%; right: 26%; top: 4px; bottom: auto; width: auto; height: 2px; background: var(--vermilion); }
+  .nav-label { font-size: 9px; letter-spacing: .06em; }
+  .nav-glyph { width: auto; height: auto; border: 0; font-size: 17px; }
+  .nav-glyph::after { display: none; }
+  .nav-count { display: none; }
+  .main { height: 100dvh; padding-bottom: 58px; box-sizing: border-box; overflow: hidden; }
+  .topbar { padding: 11px 14px 9px; gap: 7px 12px; grid-template-columns: 1fr auto; }
+  .date-block h2 { font-size: 20px; }
+  .weather-line { display: none; }
+  .hour-block { display: none; }
+  .resource-row { grid-column: 1 / -1; gap: 0; overflow-x: auto; padding: 0 0 1px; }
+  .res-chip { min-width: 58px; padding-right: 10px; }
+  .res-chip b { font-size: 14px; }
+  .topbar-tools { top: 10px; right: 10px; }
+  .view { padding: 11px 12px 10px; }
+  .view[data-active-view="shop"] { padding-bottom: 8px; }
+  .journal { display: none; }
+  .shop-tabs { margin-bottom: 8px; width: 100%; }
+  .shop-tab { flex: 1; padding: 7px 4px; font-size: 11px; }
+  .shop-page-desk .shop-hero { padding: 15px 16px; gap: 10px; }
+  .shop-page-desk .shop-hero h1 { font-size: 25px; }
+  .shop-page-desk .shop-hero p { font-size: 10px; line-height: 1.65; }
+  .shop-page-desk .shop-live-panel { height: 128px; }
+  .shop-page-desk .old-bai { margin-top: 8px; }
+  .shop-page-desk .customer-grid { gap: 8px; min-height: 120px; }
+  .shop-page-desk .customer-card { flex-basis: 82vw; }
+  .shop-page-desk .section-head { margin: 9px 0 7px; }
+  .shop-page-desk .section-head h2 { font-size: 18px; }
+  .modal-backdrop { padding: 10px; }
+  .tutorial-root { bottom: 66px; }
+  .toast { bottom: 68px; }
+}
+@media (max-width: 760px) {
+  .title-screen { height: 100dvh; min-height: 0; overflow-y: auto; }
+  .modal-card { max-height: calc(100dvh - 22px); }
+  .shop-page-desk .first-night-guide { display: none; }
+}
+html[data-quality="low"] .click-ripple { animation-duration: .55s; }
+
+
+/* 应用式当铺：客户卡压缩为横向卡，不撑破一屏 */
+.shop-page-desk .customer-quote { display: none; }
+.shop-page-desk .customer-card { padding: 13px 14px 11px; }
+.shop-page-desk .customer-top { margin-bottom: 8px; }
+.shop-page-desk .customer-offer { margin: 7px 0 8px; padding: 8px 10px; }
+.shop-page-desk .customer-foot { margin-top: 4px; gap: 8px; }
+.shop-page-desk .customer-foot .meta { font-size: 8px; line-height: 1.55; }
+.shop-page-desk .customer-card .btn-small { padding: 7px 10px; font-size: 9px; }
+@media (max-width: 960px) {
+  .shop-page-desk .customer-card { flex-basis: 84vw; padding: 11px 12px 9px; }
+  .shop-page-desk .customer-quote { display: none; }
+  .shop-page-desk .shop-live-panel { height: 120px; }
+  .shop-page-desk .shop-hero h1 { font-size: 23px; }
+  .shop-page-desk .shop-hero > p { display: none; }
+  .shop-page-desk .hero-meta { gap: 4px; }
+  .shop-page-desk .hero-meta .tag { padding: 3px 6px; font-size: 8px; }
+  .shop-page-desk .shop-hero .hero-actions .btn { min-height: 36px; }
+}
+
+.shop-page-desk .customer-foot .meta { display: none; }
+.shop-page-desk .customer-foot { justify-content: flex-end; }
+.shop-page-desk .customer-card .btn-small { min-height: 28px; }
+@media (max-width: 960px) {
+  .shop-page-desk .customer-top { margin-bottom: 5px; }
+  .shop-page-desk .customer-title { font-size: 8px; }
+  .shop-page-desk .customer-offer { padding: 6px 8px; margin: 5px 0 6px; }
+  .shop-page-desk .customer-foot { padding-top: 2px; }
+  .shop-page-desk .customer-card .btn-small { min-height: 26px; padding: 5px 8px; }
+  .shop-page-desk .old-bai { padding: 7px 9px; }
+  .shop-page-desk .old-bai-copy p { font-size: 9px; line-height: 1.5; }
 }
