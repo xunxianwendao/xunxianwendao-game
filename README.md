@@ -431,7 +431,9 @@ effects: {
 
 ## Android APK · 安装即玩
 
-直接安装：[寻仙问道_安卓_v1.1.0.apk](寻仙问道_安卓_v1.1.0.apk)
+- GitHub Release（推荐）：[v1.1.0 · Xunxian-Wendao-v1.1.0.apk](https://github.com/xunxianwendao/xunxianwendao-game/releases/download/v1.1.0/Xunxian-Wendao-v1.1.0.apk)
+- 仓库内文件：[寻仙问道_安卓_v1.1.0.apk](寻仙问道_安卓_v1.1.0.apk)
+- 项目仓库：[xunxianwendao/xunxianwendao-game](https://github.com/xunxianwendao/xunxianwendao-game)
 
 - 包名 `com.wanling.dangpu`，Android 6.0+，竖屏 WebView 壳
 - 已用 debug keystore 做 v1/v2/v3 签名，`apksigner verify` 通过
