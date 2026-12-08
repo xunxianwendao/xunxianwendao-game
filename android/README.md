@@ -11,7 +11,7 @@
 - 壳：原生 Android WebView，加载 `assets/www/index.html`
 - 签名：debug keystore（v1/v2/v3 已验签）
 - SHA-256：`1C64B9411854BE04C5BF68E5AB9274CDA73FCF00F30E668BB9508CF8C77CAF9B`
-- 新增：应用式固定界面与底部导航、VfxSmith 青铜印图标、原创 BGM/音效/水波点击、WebGL 3D 铺面、四幕入场 CG、5 张主人物 + 雨客像素立绘、ink-slash 战斗特效；旧五张 SVG 已删除
+- 新增：应用式固定界面与底部导航、VfxSmith 青铜印图标、原创 BGM/音效/局部水波、WebGL 3D 铺面、27 秒剧情动画、5 张主人物 + 雨客半写实插画、ink-slash 战斗特效；旧 SVG 与像素小人已删除
 
 ## 安装
 
