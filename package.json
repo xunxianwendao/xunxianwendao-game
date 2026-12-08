@@ -1,0 +1,10 @@
+{
+  "name": "xunxian-wendao",
+  "version": "1.1.0",
+  "private": true,
+  "description": "寻仙问道 · 文字修仙当铺、仙市权益、双存档、原创音乐与多平台性能框架",
+  "scripts": {
+    "start": "node tools/serve.js",
+    "test": "node tests/validate-data.js && node tests/smoke-engine.js && node tests/payment-platforms.js"
+  }
+}

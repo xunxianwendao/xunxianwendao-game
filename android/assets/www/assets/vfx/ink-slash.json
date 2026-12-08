@@ -1,0 +1,318 @@
+{
+  "frames": [
+    {
+      "filename": "ink-cinnabar-crescent-slash-v1-7cc38c23 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "duration": 83
+    },
+    {
+      "filename": "ink-cinnabar-crescent-slash-v1-7cc38c23 1",
+      "frame": {
+        "x": 64,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "duration": 84
+    },
+    {
+      "filename": "ink-cinnabar-crescent-slash-v1-7cc38c23 2",
+      "frame": {
+        "x": 128,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "duration": 83
+    },
+    {
+      "filename": "ink-cinnabar-crescent-slash-v1-7cc38c23 3",
+      "frame": {
+        "x": 0,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "duration": 83
+    },
+    {
+      "filename": "ink-cinnabar-crescent-slash-v1-7cc38c23 4",
+      "frame": {
+        "x": 64,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "duration": 84
+    },
+    {
+      "filename": "ink-cinnabar-crescent-slash-v1-7cc38c23 5",
+      "frame": {
+        "x": 128,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "duration": 83
+    },
+    {
+      "filename": "ink-cinnabar-crescent-slash-v1-7cc38c23 6",
+      "frame": {
+        "x": 0,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "duration": 83
+    },
+    {
+      "filename": "ink-cinnabar-crescent-slash-v1-7cc38c23 7",
+      "frame": {
+        "x": 64,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "duration": 84
+    },
+    {
+      "filename": "ink-cinnabar-crescent-slash-v1-7cc38c23 8",
+      "frame": {
+        "x": 128,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "duration": 83
+    }
+  ],
+  "meta": {
+    "app": "https://vfxsmith.com",
+    "version": "1",
+    "image": "ink-cinnabar-crescent-slash-v1-7cc38c23.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 192,
+      "h": 192
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "ink-cinnabar-crescent-slash",
+        "from": 0,
+        "to": 8,
+        "direction": "forward"
+      }
+    ],
+    "pixelfx": {
+      "id": "forge/2b9a919d-f7db-4613-a673-704a5b9c1980/r2",
+      "name": "Ink Cinnabar Crescent Slash",
+      "fps": 12,
+      "loop": false,
+      "frames": 9,
+      "frameSize": [
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "columns": 3,
+      "options": {
+        "palette": [
+          "#08080c",
+          "#14161f",
+          "#232634",
+          "#383d52",
+          "#555c74",
+          "#8b92ab",
+          "#d6dae6",
+          "#ffffff"
+        ],
+        "seed": 1
+      },
+      "playbackSpeed": 1,
+      "artifact": {
+        "schema": 1,
+        "constraintReport": {
+          "passed": true,
+          "checks": [],
+          "issues": []
+        },
+        "id": "2b9a919d-f7db-4613-a673-704a5b9c1980",
+        "revision": 2,
+        "name": "Ink Cinnabar Crescent Slash",
+        "size": [
+          64,
+          64
+        ],
+        "origin": [
+          32,
+          32
+        ],
+        "duration": 0.6666666666666666,
+        "fps": 12,
+        "loop": false,
+        "frames": 9,
+        "columns": 3,
+        "width": 192,
+        "height": 192,
+        "options": {
+          "palette": [
+            "#08080c",
+            "#14161f",
+            "#232634",
+            "#383d52",
+            "#555c74",
+            "#8b92ab",
+            "#d6dae6",
+            "#ffffff"
+          ],
+          "cinnabarPalette": [
+            "#3b0a08",
+            "#731510",
+            "#b02318",
+            "#e03e1f",
+            "#f27424",
+            "#f8b134",
+            "#ffe27a",
+            "#fff8d6"
+          ],
+          "seed": 1
+        },
+        "controls": {
+          "palette": {
+            "label": "Sumi Ink"
+          },
+          "cinnabarPalette": {
+            "label": "Gold Cinnabar"
+          }
+        },
+        "parts": [
+          "Ink Crescent Body",
+          "Gold Cinnabar Rim",
+          "White Leading Edge",
+          "Ink Droplet Wake"
+        ]
+      },
+      "source": "Original pixelfx code; effect.js is included in the export.",
+      "beatSeconds": [
+        0.25
+      ]
+    }
+  }
+}

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#17140f" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2317130e'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-size='40' fill='%23b28d4b' font-family='KaiTi,serif'%3E%E8%90%AC%3C/text%3E%3C/svg%3E" />
+  <title>万灵当铺 · 文字修仙</title>
+  <meta name="description" content="青石镇，子时。万灵当铺收寿元、气运、记忆与旧物。原著向单机文字修仙当铺经营游戏，含周卡、月卡、终身卡、仙玉充值与升级礼包。" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- 封面 -->
+  <section class="title-screen" id="title-screen" aria-label="封面">
+    <div class="title-moon" aria-hidden="true"></div>
+    <svg class="title-mountains" viewBox="0 0 1600 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path d="M0 410 C130 370 190 300 290 330 C390 360 430 260 540 286 C650 312 670 200 790 245 C900 286 960 208 1070 260 C1180 312 1240 232 1350 270 C1450 304 1500 360 1600 340 L1600 520 L0 520Z" fill="#0f0d0a" opacity=".55"/>
+      <path d="M0 460 C120 430 230 385 350 405 C470 425 520 350 650 370 C780 390 850 318 970 348 C1090 378 1180 340 1300 370 C1410 396 1510 430 1600 410 L1600 520 L0 520Z" fill="#0b0907"/>
+      <path d="M220 405 C250 380 270 350 292 330 C314 350 330 380 356 405" fill="none" stroke="#b6934f" stroke-width="1" opacity=".28"/>
+    </svg>
+    <div class="title-mist mist-a" aria-hidden="true"></div>
+    <div class="title-mist mist-b" aria-hidden="true"></div>
+
+    <div class="title-wrap">
+      <p class="title-kicker">青石镇 · 雨夜 · 子时</p>
+      <div class="title-lockup">
+        <h1 class="title-name"><span>万灵</span><span>当铺</span></h1>
+        <div class="title-seal" aria-hidden="true"><b>萬靈</b><i>當</i></div>
+      </div>
+      <p class="title-sub">有主之物方可当，契约必偿</p>
+      <div class="title-rule"><span></span><i>◆</i><span></span></div>
+      <p class="title-copy">青石镇的雨下了七天。第八天夜里，当铺的门被推开了。<br />你叫沈砚，是这间铺子的掌柜。柜上还有一盏灯，和三千因果点的债。</p>
+      <div class="title-actions">
+        <button class="btn btn-primary btn-large" id="btn-enter" data-title-action="enter">推门入铺</button>
+        <button class="btn btn-ghost btn-large" id="btn-new" data-title-action="new">另开新铺</button>
+      </div>
+      <div class="title-utility">
+        <button class="title-slot-btn" id="btn-slots" data-title-action="slots">账号 · 双存档</button>
+        <button class="title-slot-btn" data-action="show-shop">看铺子</button>
+        <button class="title-slot-btn" data-action="replay-cinematic">重看入场</button>
+        <button class="title-slot-btn" data-action="open-performance">帧率 / 画质</button>
+      </div>
+      <p class="title-hint" id="save-hint">尚无旧账 · 此间事，从今夜起</p>
+      <p class="title-meta">单机文字修仙 · 当铺经营 · 自动存档</p>
+    </div>
+    <p class="title-vertical" aria-hidden="true">一灯照万灵</p>
+  </section>
+
+  <!-- 游戏主体 -->
+  <div class="game-shell" id="game-shell" hidden>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">萬</div>
+        <div class="brand-text">
+          <h2>万灵当铺</h2>
+          <p>青石镇 · 分号</p>
+        </div>
+      </div>
+
+      <div class="player-card" id="player-card"></div>
+
+      <nav class="main-nav" aria-label="主要界面">
+        <button class="nav-item is-active" data-view="shop"><span class="nav-glyph">当</span><span class="nav-label">当铺</span><em class="nav-dot"></em></button>
+        <button class="nav-item" data-view="cultivation"><span class="nav-glyph">修</span><span class="nav-label">修行</span></button>
+        <button class="nav-item" data-view="inventory"><span class="nav-glyph">囊</span><span class="nav-label">行囊</span><b class="nav-count" id="nav-inventory-count">0</b></button>
+        <button class="nav-item" data-view="recharge"><span class="nav-glyph">玉</span><span class="nav-label">仙市</span><b class="nav-count" id="nav-recharge-count" hidden></b></button>
+        <button class="nav-item" data-view="codex"><span class="nav-glyph">鉴</span><span class="nav-label">万象</span></button>
+        <button class="nav-item" data-view="records"><span class="nav-glyph">录</span><span class="nav-label">手记</span></button>
+      </nav>
+
+      <div class="side-shop" id="side-shop"></div>
+
+      <div class="side-foot">
+        <span class="save-dot"></span><span id="save-state">自动存档中</span>
+        <button class="link-btn" data-action="open-help">掌柜须知</button>
+        <button class="link-btn" data-action="open-account">存档</button>
+        <button class="link-btn" data-action="open-performance">帧率</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="date-block">
+          <p class="eyebrow" id="date-eyebrow">青石镇 · 雨夜</p>
+          <h2>第 <b id="day-number">1</b> 夜 <span class="date-slash">/</span> <span id="shichen-label">子时</span></h2>
+          <p class="weather-line" id="weather-line"></p>
+        </div>
+        <div class="hour-block">
+          <p class="eyebrow">今夜时辰</p>
+          <div class="hour-pips" id="hour-pips" aria-label="剩余时辰"></div>
+          <p class="hour-text" id="hour-text"></p>
+        </div>
+        <div class="resource-row" id="resource-row"></div>
+        <div class="topbar-tools">
+          <button class="icon-btn" data-action="open-account" title="账号与存档" aria-label="账号与存档">档</button>
+          <button class="icon-btn" data-action="open-performance" title="帧率与画质" aria-label="帧率与画质">帧</button>
+        </div>
+      </header>
+      <div class="view" id="view"></div>
+    </main>
+
+    <aside class="journal" id="journal">
+      <div class="journal-head">
+        <div>
+          <p class="eyebrow">一灯照夜</p>
+          <h3>铺中纪事</h3>
+        </div>
+        <button class="icon-btn" data-view="records" title="查看全部纪事" aria-label="查看全部纪事">全</button>
+      </div>
+      <div class="journal-list" id="journal-list"></div>
+      <div class="journal-quote">
+        <p>「账要自己算，路要自己走。<br />当铺的门开着，人就得自己进来。」</p>
+        <span>—— 沈望山</span>
+      </div>
+    </aside>
+  </div>
+
+  <div id="tutorial-root" class="tutorial-root"></div>
+  <div id="vfx-root" class="vfx-layer" aria-hidden="true"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <div class="night-curtain" id="night-curtain" aria-hidden="true"><span>落锁 · 收铺</span></div>
+
+  <noscript><div class="noscript">此间需借一线 JavaScript，方能点灯开门。</div></noscript>
+
+  <script src="js/data/config.js"></script>
+  <script src="js/data/device-profiles.js"></script>
+  <script src="js/data/vfx.js"></script>
+  <script src="js/data/canon.js"></script>
+  <script src="js/data/chapters.js"></script>
+  <script src="js/data/items.js"></script>
+  <script src="js/data/monetization.js"></script>
+  <script src="js/data/customers.js"></script>
+  <script src="js/data/events.js"></script>
+  <script src="js/data/story.js"></script>
+  <script src="js/data/portraits.js"></script>
+  <script src="js/core/util.js"></script>
+  <script src="js/core/state.js"></script>
+  <script src="js/core/accounts.js"></script>
+  <script src="js/core/payments.js"></script>
+  <script src="js/core/performance.js"></script>
+  <script src="js/ui/vfx.js"></script>
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/ui/shop-scene.js"></script>
+  <script src="js/ui/cinematic.js"></script>
+  <script src="js/ui/portraits.js"></script>
+  <script src="js/systems/game.js"></script>
+  <script src="js/systems/monetization.js"></script>
+  <script src="js/systems/shop.js"></script>
+  <script src="js/systems/cultivation.js"></script>
+  <script src="js/systems/explore.js"></script>
+  <script src="js/systems/day.js"></script>
+  <script src="js/systems/tutorial.js"></script>
+  <script src="js/ui/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
