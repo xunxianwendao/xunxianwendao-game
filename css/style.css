@@ -2653,3 +2653,80 @@ html[data-quality="low"] .click-ripple { animation-duration: .55s; }
   .shop-page-desk .old-bai { padding: 7px 9px; }
   .shop-page-desk .old-bai-copy p { font-size: 9px; line-height: 1.5; }
 }
+
+/* 局部水面涟漪：每次只出现一小片 */
+.water-ripple-canvas {
+  position: fixed;
+  z-index: 2200;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  filter: blur(.15px);
+  border-radius: 50%;
+}
+
+/* 用户指定：Consolas 字体。中文自动回退到清晰的黑体，数字/英文使用等宽 Consolas。 */
+:root {
+  --kai: Consolas, "Cascadia Mono", "Microsoft YaHei", "Noto Sans SC", monospace;
+  --sans: Consolas, "Cascadia Mono", "Microsoft YaHei", "Noto Sans SC", monospace;
+}
+body, button, input, select, textarea, .btn, .tag, .eyebrow, .nav-label,
+.title-name, .title-sub, .title-copy, .title-meta, .level-title,
+.customer-name, .customer-title, .customer-quote, .modal-card {
+  font-family: Consolas, "Cascadia Mono", "Microsoft YaHei", "Noto Sans SC", monospace;
+}
+.title-name { letter-spacing: .06em; }
+
+/* 剧情动画：Canvas 镜头 + 字幕 */
+.cg-stage { position: absolute; inset: 0; overflow: hidden; background: #060908; }
+.cg-canvas { display: block; width: 100%; height: 100%; }
+.cg-vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 46%, transparent 38%, rgba(3,6,5,.55) 100%),
+    linear-gradient(180deg, rgba(3,6,5,.28), transparent 22%, transparent 70%, rgba(3,6,5,.82));
+}
+.cg-grain {
+  position: absolute; inset: 0; pointer-events: none; opacity: .07;
+  background-image: repeating-linear-gradient(0deg, transparent 0 2px, rgba(236,220,183,.7) 3px, transparent 4px);
+  mix-blend-mode: overlay;
+}
+.cg-text {
+  position: absolute; left: 7.2vw; right: 7.2vw; bottom: 13.5vh; z-index: 6;
+  max-width: 720px; transition: opacity .35s ease;
+}
+.cg-text .cg-kicker { margin-bottom: 8px; }
+.cg-text .cg-title { margin: 0; font-size: clamp(26px, 3.6vw, 54px); line-height: 1.25; letter-spacing: .10em; text-shadow: 0 3px 22px rgba(0,0,0,.85); }
+.cg-text .cg-title span { display: inline-block; animation: cgTextIn .8s cubic-bezier(.2,.7,.2,1) both; }
+.cg-text .cg-line { margin: 12px 0 0; max-width: 620px; font-size: clamp(11px, 1.15vw, 15px); line-height: 1.9; letter-spacing: .08em; color: #c9b895; text-shadow: 0 2px 12px #000; animation: cgTextIn .9s .12s cubic-bezier(.2,.7,.2,1) both; }
+.cg-text [data-cg-a].is-show, .cg-text [data-cg-b].is-show { animation: cgTextIn .8s cubic-bezier(.2,.7,.2,1) both; }
+.cg-progress { position: absolute; left: 7.2vw; right: 7.2vw; bottom: 8.4vh; height: 1px; z-index: 8; background: rgba(211,180,123,.16); }
+.cg-progress i { display: block; width: 0; height: 100%; background: linear-gradient(90deg, #9f6c31, #e2c98e); box-shadow: 0 0 10px rgba(220,177,96,.5); }
+.cg-skip { z-index: 30; top: 20px; right: 22px; background: rgba(7,8,6,.4); backdrop-filter: blur(3px); }
+.cg-overlay[data-shot="6"] .cg-text { opacity: 0; }
+@keyframes cgTextIn { from { opacity: 0; transform: translateY(12px); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
+@media (max-width: 760px) {
+  .cg-text { left: 8vw; right: 8vw; bottom: 15vh; }
+  .cg-text .cg-title { font-size: clamp(22px, 7vw, 38px); }
+  .cg-text .cg-line { font-size: 11px; }
+  .cg-progress { left: 8vw; right: 8vw; bottom: 10vh; }
+  .cg-skip { right: 12px; top: 12px; }
+}
+
+/* 高分辨率插画立绘 */
+.portrait-illustration { display: block; width: 100%; height: 100%; overflow: hidden; background: #0b0805; }
+.portrait-illustration img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 16%; image-rendering: auto; }
+.character-portrait.pixel-portrait { height: 240px; min-height: 240px; }
+.intro-portrait.pixel-portrait { height: 260px; min-height: 260px; }
+.story-portrait.pixel-portrait { height: 205px; min-height: 205px; }
+.customer-portrait.pixel-portrait { height: 210px; min-height: 210px; }
+.old-bai-pixel .portrait-illustration { width: 100%; height: 100%; }
+.old-bai-pixel .portrait-illustration img { object-position: 50% 10%; }
+@media (max-width: 760px) {
+  .character-portrait.pixel-portrait { height: 160px; min-height: 160px; }
+  .character-portrait.pixel-portrait .portrait-illustration img { object-position: 50% 14%; }
+  .customer-portrait.pixel-portrait { height: 190px; min-height: 190px; }
+}
+
+.cg-text .cg-title { font-size: clamp(24px, 2.6vw, 44px); letter-spacing: .08em; }
+.cg-text .cg-line { font-size: clamp(11px, 1vw, 14px); }
+@media (max-width: 760px) { .cg-text .cg-title { font-size: clamp(21px, 6.2vw, 32px); } }

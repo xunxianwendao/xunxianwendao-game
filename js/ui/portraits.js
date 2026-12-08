@@ -1,5 +1,5 @@
 /* =========================================================
-   万灵当铺 · 像素立绘播放
+   寻仙问道 · 插画立绘挂载
    ========================================================= */
 (function (root) {
   "use strict";
@@ -17,6 +17,16 @@
     const meta = metaFor(id);
     if (!meta) return;
     active.add(el);
+    if (meta.image) {
+      el.classList.add("portrait-illustration");
+      const img = root.document.createElement("img");
+      img.src = meta.sheet;
+      img.alt = meta.name || "";
+      img.loading = "eager";
+      img.decoding = "async";
+      el.appendChild(img);
+      return;
+    }
     const scale = meta.scale || 2;
     el.classList.add("portrait-sprite");
     el.style.width = (meta.frameW * scale) + "px";
@@ -52,7 +62,8 @@
 
   function markup(id, className) {
     if (!metaFor(id)) return "";
-    return `<div class="${className || "portrait-sprite"}" data-portrait="${id}" aria-label="${metaFor(id).name}"></div>`;
+    const meta = metaFor(id);
+    return `<div class="${className || (meta.image ? "portrait-illustration" : "portrait-sprite")}" data-portrait="${id}" aria-label="${meta.name || ""}"></div>`;
   }
 
   WLDP.portraits = { mount: mount, mountAll: mountAll, markup: markup, meta: DATA.portraitSprites };

@@ -71,7 +71,8 @@ node tools/serve.js
 - **本机账号与双存档**：一个账号两个存档位，可新建/切换/覆盖/删除
 - **交互式新手教程**：接客 → 鉴价 → 冻结 → 收当 → 催赎帖 → 落锁
 - **30/60/120 帧与画质自适应**：机型识别、手动覆盖、运行时自动降级
-- **VfxSmith 像素美术**：arrow / lightning + Studio AI 生成 ink-slash 战斗特效、5 张主人物 + 雨客像素立绘
+- **VfxSmith 像素特效**：arrow / lightning + Studio AI 生成 ink-slash 战斗特效与青铜印应用图标
+- **高分辨率插画立绘**：Pollinations/Flux 生成 5 张主人物 + 雨客，替换上一版被否决的像素小人
 - **应用式界面**：整页锁定不滚动，当铺内分「铺面 / 账目 / 夜巡」三屏，手机底部导航
 - **原创古风 BGM**：68 BPM、D 羽五声音阶、约 58 秒循环；另附 MIDI/WAV 源供 FL Studio
 - **独立音效**：普通、水波、纸页、确认、错误、铜钱六种
@@ -132,7 +133,7 @@ node tools/serve.js
 │  │  ├─ customers.js     # 16 位客人与案件信息
 │  │  ├─ events.js        # 8 区域、15 个夜巡事件
 │  │  ├─ story.js         # 序章、教程、8 个剧情节点
-│  │  └─ portraits.js     # VfxSmith 像素立绘元数据
+│  │  └─ portraits.js     # Pollinations 插画立绘元数据
 │  ├─ core/
 │  │  ├─ util.js
 │  │  ├─ state.js
@@ -150,13 +151,13 @@ node tools/serve.js
 │  ├─ ui/
 │  │  ├─ ui.js
 │  │  ├─ vfx.js           # sprite sheet 播放器
-│  │  ├─ portraits.js     # 像素立绘循环播放
+│  │  ├─ portraits.js     # 插画立绘挂载
 │  │  ├─ shop-scene.js    # WebGL/Three.js 3D 铺子
 │  │  └─ cinematic.js     # 四幕入场 CG
 │  └─ app.js
 ├─ js/vendor/three.min.js # 本地 Three.js
 ├─ assets/vfx/            # MIT/Studio AI 战斗特效
-├─ assets/portraits/      # VfxSmith 像素人物立绘 + 雨客
+├─ assets/portraits/      # Pollinations 插画立绘 + 雨客
 ├─ android/               # WebView 壳、Manifest、图标、APK 说明
 ├─ docs/                  # 机型/支付/美术说明
 ├─ preview/
@@ -165,7 +166,7 @@ node tools/serve.js
 │  ├─ smoke-engine.js
 │  └─ payment-platforms.js
 ├─ tools/serve.js
-├─ 寻仙问道_安卓_v1.1.0.apk
+├─ 寻仙问道_安卓_v1.2.0.apk
 ├─ DESIGN.md
 ├─ README.md
 └─ package.json
@@ -397,14 +398,14 @@ effects: {
 
 ![当铺页的 WebGL 铺面](preview/shop-live.png)
 
-![像素人物立绘](preview/portraits.png)
+![半写实人物立绘](preview/portraits.png)
 
 - **当铺页铺面**：现在是真的 WebGL/Three.js 3D 场景，不是 CSS 2.5D。主楼、斜屋檐、匾额、格窗、双门、灯笼、台阶、地面、雨点都有 Z 轴；镜头会环绕，鼠标可改变视角，门会开合。
 - **立体铺子**：`js/vendor/three.min.js` + `js/ui/shop-scene.js`。无模型文件，几何体/纹理在运行时生成；无 WebGL 时退回 CSS 3D。
-- **入场 CG**：四幕雨夜开场，自动在首次启动播放，可跳过；标题页可「重看入场」，也可随时「看铺子」。第三幕使用沈砚像素立绘。
-- **对话立绘**：VfxSmith Studio AI 生成沈砚（58 帧 idle 动画）、苏见微、老白、丁九、陈阿婆五张 64×96 像素立绘。接入人物志、序章、夜结剧情、CG 和来客对话；普通来客使用像素「雨客」立绘。
-- **VfxSmith 已接入**：Studio AI 账号，生成战斗 slash + 5 张主人物 + 雨客立绘 + 应用图标；剩余 credits **485.45**。生成过程见 [docs/ART_VFX.md](docs/ART_VFX.md)。
-- **已删除**：之前五张被否决的 SVG 已删除并从人物志/序章/CG/APK 中移除；现在显示的是新生成的像素立绘。
+- **入场 CG**：27 秒、6 个镜头的 Canvas 剧情动画——雨镇 → 推向铺门 → 门开人影 → 柜台翻账 → 铜印落账 → 题名；不是两张插画切换。可跳过/重看。
+- **对话立绘**：Pollinations/Flux 生成的半写实插画，沈砚、苏见微、老白、丁九、陈阿婆 + 普通来客；接入人物志、序章、夜结剧情和来客对话。
+- **VfxSmith 已接入**：Studio AI 账号，生成战斗 slash + 应用图标；剩余 credits **485.45**。生成过程见 [docs/ART_VFX.md](docs/ART_VFX.md)。
+- **已删除**：旧 SVG 剪影、上一版 VfxSmith 64×96 像素小人（用户否决）均已从数据、UI、APK 中移除。
 - **战斗**：`ink-slash` 已接入 `battle-basic`，VfxSmith 导出的 64×64 / 9 帧 / 12 FPS 特效已打进 APK。
 - 30 帧/低画质会停用雨点和镜头交互；60/120 帧完整播放。
 - 详细见 [docs/ART_VFX.md](docs/ART_VFX.md)。
@@ -433,13 +434,13 @@ effects: {
 
 ## Android APK · 安装即玩
 
-- GitHub Release（推荐）：[v1.1.0 · Xunxian-Wendao-v1.1.0.apk](https://github.com/xunxianwendao/xunxianwendao-game/releases/download/v1.1.0/Xunxian-Wendao-v1.1.0.apk)
-- 仓库内文件：[寻仙问道_安卓_v1.1.0.apk](寻仙问道_安卓_v1.1.0.apk)
+- GitHub Release（推荐）：[v1.2.0 · Xunxian-Wendao-v1.2.0.apk](https://github.com/xunxianwendao/xunxianwendao-game/releases/download/v1.2.0/Xunxian-Wendao-v1.2.0.apk)
+- 仓库内文件：[寻仙问道_安卓_v1.2.0.apk](寻仙问道_安卓_v1.2.0.apk)
 - 项目仓库：[xunxianwendao/xunxianwendao-game](https://github.com/xunxianwendao/xunxianwendao-game)
 
 - 包名 `com.wanling.dangpu`，Android 6.0+，竖屏 WebView 壳
 - 已用 debug keystore 做 v1/v2/v3 签名，`apksigner verify` 通过
-- SHA-256：`D2B091AFEE4961FAC4B32954CC8CCC46F488957B5B69FA97CB3F8E0AF5A6189C`
+- SHA-256：`1C64B9411854BE04C5BF68E5AB9274CDA73FCF00F30E668BB9508CF8C77CAF9B`
 - 安装时允许“安装未知应用”；如果白屏，先更新 Android System WebView
 - APK 内的网页资源已从 `android/assets/www/index.html` 做启动验证
 - 详细说明与重新打包步骤见 [android/README.md](android/README.md)

@@ -6,7 +6,7 @@
 (function (root) {
   "use strict";
   const WLDP = root.WLDP = root.WLDP || {};
-  const AUDIO_KEY = "xunxian_audio_muted_v1";
+  const AUDIO_KEY = "xunxian_audio_muted_v2";
   const SFX = {
     tap: "assets/audio/sfx_tap.wav",
     water: "assets/audio/sfx_water.wav",
@@ -19,15 +19,17 @@
   let unlocked = false;
   let muted = false;
   let current = null;
+  const activeSfx = new Set();
   try { muted = root.localStorage && root.localStorage.getItem(AUDIO_KEY) === "1"; } catch (err) { /* ignore */ }
 
   function ensureBgm() {
     if (bgm || !root.Audio) return null;
-    bgm = new root.Audio("assets/audio/bgm_xunxian.ogg");
+    // MP3 比 OGG 在旧 Android WebView 上更稳；已做响度归一化。
+    bgm = new root.Audio("assets/audio/bgm_xunxian.mp3");
     bgm.id = "bgm-xunxian";
     bgm.loop = true;
     bgm.preload = "auto";
-    bgm.volume = 0.32;
+    bgm.volume = 0.52;
     bgm.hidden = true;
     if (root.document && root.document.body) root.document.body.appendChild(bgm);
     return bgm;
@@ -48,9 +50,14 @@
     if (!root.Audio) return;
     try {
       const a = new root.Audio(src);
-      a.volume = Math.max(0, Math.min(1, volume == null ? 0.55 : volume));
+      a.volume = Math.max(0, Math.min(1, volume == null ? 0.78 : volume));
+      activeSfx.add(a);
+      a.onended = () => activeSfx.delete(a);
       a.play().catch(() => {});
-      root.setTimeout(() => { try { a.pause(); a.src = ""; } catch (err) {} }, 1400);
+      root.setTimeout(() => {
+        activeSfx.delete(a);
+        try { a.pause(); a.src = ""; } catch (err) { /* ignore */ }
+      }, 1600);
     } catch (err) { /* ignore */ }
   }
 
@@ -70,6 +77,10 @@
   }
 
   function ripple(x, y, strong) {
+    if (WLDP.ripple) {
+      WLDP.ripple.add(x, y, strong);
+      return;
+    }
     if (!root.document || !root.document.body) return;
     const node = root.document.createElement("span");
     node.className = "click-ripple" + (strong ? " is-strong" : "");
@@ -88,7 +99,7 @@
     const sound = chooseSound(target);
     const strong = Boolean(target && target.closest && target.closest(".btn-primary,.btn-danger,[data-action=end-day],[data-action=accept]"));
     ripple(event.clientX || 0, event.clientY || 0, strong);
-    if (!muted) play(sound, sound === "error" ? 0.5 : sound === "confirm" ? 0.48 : 0.4);
+    if (!muted) play(sound, sound === "error" ? 0.7 : sound === "confirm" ? 0.72 : sound === "coin" ? 0.66 : 0.62);
   }
 
   function setMuted(value) {

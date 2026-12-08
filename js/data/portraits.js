@@ -1,6 +1,6 @@
 /* =========================================================
-   万灵当铺 · 人物立绘（VfxSmith Studio AI 生成）
-   64x96 像素，透明底，循环 idle。
+   寻仙问道 · 人物立绘元数据
+   插画由 Pollinations/Flux 生成，项目统一裁切与调色。
    ========================================================= */
 (function (root) {
   "use strict";
@@ -10,75 +10,75 @@
   DATA.portraitSprites = {
     shen_yan: {
       name: "沈砚",
-      sheet: "assets/portraits/pixel/shen-yan.png",
-      frameW: 64,
-      frameH: 96,
-      cols: 10,
-      rows: 6,
-      frames: 58,
-      fps: 24,
-      scale: 2.2,
-      license: "VfxSmith Studio AI · generated 2026-12-03 · commercial/royalty-free"
+      image: true,
+      sheet: "assets/portraits/illustrated/shen-yan.jpg",
+      frameW: 627,
+      frameH: 896,
+      cols: 1,
+      rows: 1,
+      frames: 1,
+      fps: 1,
+      license: "Pollinations/Flux generated · project art direction"
     },
     su_jianwei: {
       name: "苏见微",
-      sheet: "assets/portraits/pixel/su-jianwei.png",
-      frameW: 64,
-      frameH: 96,
+      image: true,
+      sheet: "assets/portraits/illustrated/su-jianwei.jpg",
+      frameW: 627,
+      frameH: 852,
       cols: 1,
       rows: 1,
       frames: 1,
       fps: 1,
-      scale: 2.2,
-      license: "VfxSmith Studio AI · generated 2026-12-03 · commercial/royalty-free"
+      license: "Pollinations/Flux generated · project art direction"
     },
     lao_bai: {
       name: "老白",
-      sheet: "assets/portraits/pixel/lao-bai.png",
-      frameW: 64,
-      frameH: 96,
+      image: true,
+      sheet: "assets/portraits/illustrated/lao-bai.jpg",
+      frameW: 627,
+      frameH: 896,
       cols: 1,
       rows: 1,
       frames: 1,
       fps: 1,
-      scale: 2.2,
-      license: "VfxSmith Studio AI · generated 2026-12-03 · commercial/royalty-free"
+      license: "Pollinations/Flux generated · project art direction"
     },
     ding_jiu: {
       name: "丁九",
-      sheet: "assets/portraits/pixel/ding-jiu.png",
-      frameW: 64,
-      frameH: 96,
+      image: true,
+      sheet: "assets/portraits/illustrated/ding-jiu.jpg",
+      frameW: 627,
+      frameH: 896,
       cols: 1,
       rows: 1,
       frames: 1,
       fps: 1,
-      scale: 2.2,
-      license: "VfxSmith Studio AI · generated 2026-12-03 · commercial/royalty-free"
+      license: "Pollinations/Flux generated · project art direction"
     },
     chen_apo: {
       name: "陈阿婆",
-      sheet: "assets/portraits/pixel/chen-apo.png",
-      frameW: 64,
-      frameH: 96,
+      image: true,
+      sheet: "assets/portraits/illustrated/chen-apo.jpg",
+      frameW: 627,
+      frameH: 896,
       cols: 1,
       rows: 1,
       frames: 1,
       fps: 1,
-      scale: 2.2,
-      license: "VfxSmith Studio AI · generated 2026-12-03 · commercial/royalty-free"
+      license: "Pollinations/Flux generated · project art direction"
     },
     visitor: {
       name: "雨客",
-      sheet: "assets/portraits/pixel/visitor.png",
-      frameW: 64,
-      frameH: 96,
+      image: true,
+      sheet: "assets/portraits/illustrated/visitor.jpg",
+      frameW: 627,
+      frameH: 896,
       cols: 1,
       rows: 1,
       frames: 1,
       fps: 1,
-      scale: 2.2,
-      license: "VfxSmith Studio AI · generated 2026-12-03 · commercial/royalty-free"
+      license: "Pollinations/Flux generated · project art direction"
     }
   };
 })(typeof window !== "undefined" ? window : globalThis);

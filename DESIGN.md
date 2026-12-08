@@ -510,22 +510,21 @@ account = { id, name, platform, slots[2] }  // 不含共享钱包
 - `html/body` 锁定视口，页面本身不滚动；`#view` 是应用面板，只有长内容才在面板内滚动。
 - 当铺拆成 **铺面 / 账目 / 夜巡** 三屏，用 `.shop-tabs` 切换；客人卡是横向 snap 列表，不再堆成长网页。
 - 手机把左侧栏改成 **底部六格导航**，固定顶栏 + 底栏，中间一屏内容。
-- 点击统一由 `js/core/audio.js` 插入 `.click-ripple` 双层水波，并按类型播放 tap/water/paper/confirm/error/coin 六种音效；BGM 首次手势后循环。详见 `docs/AUDIO.md`。
-- 来客对话/成交弹窗都带人物立绘：`customer-portrait`；丁九使用像素立绘，其他来客使用 `pixel/visitor.png`（雨客）
+- 点击由 `js/core/audio.js` 调用 `js/core/water-ripple.js`，只生成 124×124 的局部 Canvas 水波（最多 4 个），不会铺满屏幕；同时按类型播放 tap/water/paper/confirm/error/coin 六种音效。BGM 首次手势后循环。详见 `docs/AUDIO.md`。
+- 来客对话/成交弹窗都带人物立绘：`customer-portrait`；普通来客用 `illustrated/visitor.jpg`（雨客）
 
 ### 入场 CG
 
-- `js/ui/cinematic.js`，四幕：雨夜题字 → 铺子 → 沈砚像素立绘 → 铜印落款
-- 首次启动自动播放，`localStorage.wanling_cg_seen_v1` 记录；标题可「重看入场」
-- 跳过/Esc 直接结束；30 帧缩短每幕时长
-- 没有音频；后续可加雨声/算盘声/门轴声
+- `js/ui/cinematic.js`，27 秒、6 镜头 Canvas 剧情动画：雨镇 → 推向铺门 → 门开人影 → 柜台翻账 → 铜印落账 → 题名
+- 镜头、雨、灯笼、门扇、账页、印章墨爆都是逐帧动画；不是两张插画切换
+- 首次启动自动播放，`localStorage.wanling_cg_seen_v2` 记录；标题可「重看入场」
+- 跳过/Esc 直接结束；低画质自动减少雨点
 
 ### 人物立绘
 
-- 旧五张矢量剪影已删除
-- 当前五张 VfxSmith Studio AI 像素立绘：`assets/portraits/pixel/*.png`；沈砚 58 帧 idle，其余静态帧
-- 接入：人物志、序章、夜结剧情、CG、丁九来客对话；普通来客用 `pixel/visitor.png` 占位
-- VfxSmith 先拒绝人物 prompt，但点 **Generate anyway** 后成功出图；5 张主人物 + 雨客 + `ink-slash` + 青铜印图标后余额 485.45
+- 旧矢量剪影和上一版 VfxSmith 64×96 像素立绘都已删除
+- 当前使用 Pollinations/Flux 半写实插画：`assets/portraits/illustrated/*.jpg`，627×800–896
+- 接入：人物志、序章、夜结剧情、来客对话；VfxSmith 仅用于 `ink-slash` 和青铜印图标
 
 详见 `docs/ART_VFX.md`。
 

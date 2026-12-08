@@ -75,11 +75,11 @@ DATA.vfx.my_skill = {
 | 内容 | 文件 | 说明 |
 | --- | --- | --- |
 | 立体铺子 | `js/ui/shop-scene.js` + `js/vendor/three.min.js` | 真 WebGL：屋檐、匾额、灯笼、双门、台阶、雨点、环绕镜头 |
-| 入场 CG | `js/ui/cinematic.js` | 四幕：雨夜题字 → 铺子推近 → 沈砚像素立绘 → 铜印落款；可跳过/重看 |
-| 人物立绘 | `assets/portraits/pixel/*.png` | 沈砚（58 帧 idle）、苏见微、老白、丁九、陈阿婆 |
-| 对话入口 | `js/ui/ui.js` + `js/ui/portraits.js` | 人物志、序章、夜结剧情、CG、来客对话 |
+| 入场 CG | `js/ui/cinematic.js` | 27 秒、6 镜头 Canvas 剧情动画：雨镇 → 铺门 → 门开人影 → 柜台翻账 → 铜印落账 → 题名；可跳过/重看 |
+| 人物立绘 | `assets/portraits/illustrated/*.jpg` | 沈砚、苏见微、老白、丁九、陈阿婆 + 雨客；Pollinations/Flux 半写实插画 |
+| 对话入口 | `js/ui/ui.js` + `js/ui/portraits.js` | 人物志、序章、夜结剧情、来客对话 |
 
-**风格说明**：旧五张矢量剪影已被否决并删除。当前五张主人物是 VfxSmith Studio AI 生成的 **64×96 像素立绘**，沈砚使用 58 帧 idle 循环，其余是静态帧；普通来客使用另一张 `pixel/visitor.png` 雨客立绘。
+**风格说明**：旧 SVG 剪影和 VfxSmith 64×96 像素立绘都被否决并删除。当前使用 Pollinations/Flux 的高分辨率半写实插画（627×800–896），用 `object-fit: cover` 裁切；VfxSmith 只负责 ink-slash 和青铜印图标。
 
 3D 铺子使用本地 Three.js + 运行时几何体/CanvasTexture，是真正的 WebGL 场景；无 WebGL 时退回 CSS 3D。低画质/30 帧会停用雨点和镜头交互。
 

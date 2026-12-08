@@ -4,7 +4,7 @@
 
 ## BGM
 
-- 文件：`assets/audio/bgm_xunxian.ogg`
+- 文件：`assets/audio/bgm_xunxian.mp3`（兼容旧 WebView；同目录保留 OGG 源）
 - 试听源：`audio-source/bgm_xunxian.wav`
 - MIDI：`audio-source/xunxian_theme.mid`（可直接导入 FL Studio 继续编曲）
 - 时长：约 57.7 秒，循环
@@ -39,6 +39,6 @@
 
 1. `File → Import → MIDI file` 选 `audio-source/xunxian_theme.mid`
 2. 给三轨换古筝/弦乐/低音音色
-3. 需要成品时导出 WAV/OGG，覆盖 `assets/audio/bgm_xunxian.ogg`
+3. 需要成品时导出 WAV/MP3，覆盖 `assets/audio/bgm_xunxian.mp3`
 
 当前网页版已经使用预渲染的原创 OGG，不依赖 FL Studio 打开。
