@@ -1,5 +1,5 @@
 /* =========================================================
-   万灵当铺 · 无浏览器引擎冒烟测试
+   寻仙问道 · 无浏览器引擎冒烟测试
    node tests/smoke-engine.js
    ========================================================= */
 "use strict";
@@ -356,7 +356,7 @@ const death = G.endDay();
 assert(death.ok && death.death, "寿元耗尽未触发终局");
 assert(state.flags.dead === true, "终局标记缺失");
 
-console.log("万灵当铺 · 引擎冒烟测试");
+console.log("寻仙问道 · 引擎冒烟测试");
 console.log("  日程、当票、鉴物、修行、斗法、夜巡、修缮、存档、终局均已跑通");
 if (errors.length) {
   console.error("失败 " + errors.length + " 项：");

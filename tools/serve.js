@@ -1,5 +1,5 @@
 /* =========================================================
-   万灵当铺 · 零依赖静态服务器
+   寻仙问道 · 零依赖静态服务器
    npm start  →  http://127.0.0.1:5173
    ========================================================= */
 "use strict";
@@ -52,6 +52,6 @@ const server = http.createServer((request, response) => {
 });
 
 server.listen(port, "127.0.0.1", () => {
-  console.log("万灵当铺已开门：http://127.0.0.1:" + port);
+  console.log("寻仙问道已开门：http://127.0.0.1:" + port);
   console.log("按 Ctrl+C 落锁收铺。");
 });

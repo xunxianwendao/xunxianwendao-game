@@ -1,5 +1,5 @@
 /* =========================================================
-   万灵当铺 · 数据完整性校验
+   寻仙问道 · 数据完整性校验
    node tests/validate-data.js
    ========================================================= */
 "use strict";
@@ -261,7 +261,7 @@ assert(DATA.monetization.products.some((p) => p.kind === "recharge"), "缺少充
 assert(DATA.monetization.products.some((p) => p.kind === "exchange"), "缺少仙玉兑换商品");
 assert(DATA.monetization.products.filter((p) => p.group === "realm").length >= 8, "破境礼包不足八档");
 
-console.log("万灵当铺 · 数据校验");
+console.log("寻仙问道 · 数据校验");
 console.log("  物品 " + DATA.items.length + " / 客人 " + DATA.customers.length + " / 事件 " + DATA.events.length + " / 区域 " + DATA.areas.length);
 console.log("  法门 " + DATA.techniques.length + " / 敌人 " + DATA.enemies.length + " / 剧情节点 " + DATA.storyBeats.length);
 console.log("  仙市商品 " + DATA.monetization.products.length + " / 人物关系 " + DATA.canon.relationships.length + " / 百章细目 " + DATA.canon.chapters.length);

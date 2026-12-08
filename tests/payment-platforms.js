@@ -41,7 +41,7 @@ const web = load("Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120");
 assert(web.platform().id === "web", "浏览器平台识别错误");
 assert(web.methods().map((m) => m.id).join(",") === "simulation", "浏览器应为模拟支付");
 
-console.log("万灵当铺 · 平台支付测试");
+console.log("寻仙问道 · 平台支付测试");
 if (errors.length) {
   console.error("失败 " + errors.length + " 项：");
   errors.forEach((message) => console.error("  x " + message));
