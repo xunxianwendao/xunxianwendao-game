@@ -504,6 +504,13 @@ account = { id, name, platform, slots[2] }  // 不含共享钱包
 - 门扇、灯笼、雨、雾、地面反光分层；低画质停用镜头/雨雾
 - 入口：标题「看铺子」；CG 第二幕复用同一套 DOM
 - 「当铺」页主视觉下另嵌一块 `shop-live-panel`，复用同一套 3D 铺子，作为可动的当铺立绘；手机上缩小显示
+
+### 应用式界面
+
+- `html/body` 锁定视口，页面本身不滚动；`#view` 是应用面板，只有长内容才在面板内滚动。
+- 当铺拆成 **铺面 / 账目 / 夜巡** 三屏，用 `.shop-tabs` 切换；客人卡是横向 snap 列表，不再堆成长网页。
+- 手机把左侧栏改成 **底部六格导航**，固定顶栏 + 底栏，中间一屏内容。
+- 点击统一由 `js/core/audio.js` 插入 `.click-ripple` 双层水波，并按类型播放 tap/water/paper/confirm/error/coin 六种音效；BGM 首次手势后循环。详见 `docs/AUDIO.md`。
 - 来客对话/成交弹窗都带人物立绘：`customer-portrait`；丁九使用像素立绘，其他来客使用 `pixel/visitor.png`（雨客）
 
 ### 入场 CG

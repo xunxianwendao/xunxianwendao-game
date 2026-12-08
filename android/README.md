@@ -11,13 +11,13 @@
 - 壳：原生 Android WebView，加载 `assets/www/index.html`
 - 签名：debug keystore（v1/v2/v3 已验签）
 - SHA-256：`D2B091AFEE4961FAC4B32954CC8CCC46F488957B5B69FA97CB3F8E0AF5A6189C`
-- 新增：WebGL 3D 铺面、四幕入场 CG、VfxSmith 5 张像素人物立绘、ink-slash 战斗特效；旧五张 SVG 已删除
+- 新增：应用式固定界面与底部导航、VfxSmith 青铜印图标、原创 BGM/音效/水波点击、WebGL 3D 铺面、四幕入场 CG、5 张主人物 + 雨客像素立绘、ink-slash 战斗特效；旧五张 SVG 已删除
 
 ## 安装
 
 1. 把 `寻仙问道_安卓_v1.1.0.apk` 传到 Android 手机。
 2. 用文件管理器打开，允许“安装未知应用”。
-3. 安装后桌面显示「万灵当铺」，点击即玩。
+3. 安装后桌面显示「寻仙问道」，点击即玩。
 
 > 如果打开是白屏：先在应用商店更新 **Android System WebView**，再重开。
 > 卸载应用会连同 WebView 的本地存档一起清除；游戏内可先导出存档。
