@@ -8,12 +8,12 @@
   const WLDP = root.WLDP = root.WLDP || {};
   const AUDIO_KEY = "xunxian_audio_muted_v2";
   const SFX = {
-    tap: "assets/audio/sfx_tap.wav",
-    water: "assets/audio/sfx_water.wav",
-    paper: "assets/audio/sfx_paper.wav",
-    confirm: "assets/audio/sfx_confirm.wav",
-    error: "assets/audio/sfx_error.wav",
-    coin: "assets/audio/sfx_coin.wav"
+    tap: "assets/audio/sfx_tap.mp3",
+    water: "assets/audio/sfx_water.mp3",
+    paper: "assets/audio/sfx_paper.mp3",
+    confirm: "assets/audio/sfx_confirm.mp3",
+    error: "assets/audio/sfx_error.mp3",
+    coin: "assets/audio/sfx_coin.mp3"
   };
   let bgm = null;
   let unlocked = false;
@@ -24,20 +24,13 @@
 
   function ensureBgm() {
     if (bgm || !root.Audio) return null;
-    // OGG 循环点更干净；不支持 OGG 的旧 WebView 自动回退 MP3。
-    bgm = new root.Audio("assets/audio/bgm_xunxian.ogg");
+    // 全部音频统一为 MP3，FL Studio 也能直接打开。
+    bgm = new root.Audio("assets/audio/bgm_xunxian.mp3");
     bgm.id = "bgm-xunxian";
     bgm.loop = true;
     bgm.preload = "auto";
-    bgm.volume = 0.48;
+    bgm.volume = 0.50;
     bgm.hidden = true;
-    bgm.addEventListener("error", () => {
-      if (bgm && bgm.src.indexOf(".mp3") < 0) {
-        bgm.src = "assets/audio/bgm_xunxian.mp3";
-        bgm.load();
-        if (!muted) bgm.play().catch(() => {});
-      }
-    });
     if (root.document && root.document.body) root.document.body.appendChild(bgm);
     return bgm;
   }

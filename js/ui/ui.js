@@ -18,6 +18,7 @@
   UI.invStatus = "all";
   UI.codexTab = "items";
   UI.shopTab = "desk";
+  UI.drawerOpen = false;
   UI.rechargeTab = "cards";
   UI.payMethod = "simulation";
   UI.loadedState = null;
@@ -133,6 +134,7 @@
     renderSideShop();
     renderTopbar();
     renderNav();
+    renderDrawer();
     renderView();
     renderJournal();
     renderSaveState();
@@ -153,6 +155,177 @@
       rechargeCount.hidden = !claim.canClaim;
       rechargeCount.textContent = claim.canClaim ? "礼" : "";
     }
+  }
+
+  /* ---------------- 系统抽屉 / 邮件 / 灵宠 / 灵器 ---------------- */
+  function extraData() {
+    return DATA.extras || { mails: [], pets: [], artifacts: [] };
+  }
+
+  function unreadMailCount() {
+    if (!hasState()) return 0;
+    const s = S();
+    const flags = s.flags || {};
+    const read = Array.isArray(flags.mailRead) ? flags.mailRead : [];
+    return extraData().mails.filter((m) => !read.includes(m.id)).length;
+  }
+
+  function petView() {
+    const s = S();
+    const flags = s.flags || {};
+    const pet = flags.pet || { id: "deng_mao", level: 1 };
+    const def = extraData().pets.find((p) => p.id === pet.id) || extraData().pets[0];
+    return { def, level: Math.max(1, Number(pet.level) || 1), cost: 18 + (Number(pet.level) || 1) * 12 };
+  }
+
+  function artifactView() {
+    const s = S();
+    const levels = (s.flags && s.flags.artifacts) || {};
+    return extraData().artifacts.map((def) => {
+      const level = Math.max(1, Math.min(def.max, Number(levels[def.id]) || 1));
+      return Object.assign({}, def, { level, cost: def.baseCost + level * 18 });
+    });
+  }
+
+  function renderDrawer() {
+    const root = $("drawer-root");
+    if (!root) return;
+    if (!UI.started || !hasState()) {
+      root.innerHTML = "";
+      return;
+    }
+    const s = S();
+    const unread = unreadMailCount();
+    const pet = petView();
+    const open = Boolean(UI.drawerOpen);
+    root.innerHTML = `
+      <div class="drawer-backdrop${open ? " is-open" : ""}" data-action="close-drawer"></div>
+      <aside class="system-drawer${open ? " is-open" : ""}" aria-label="系统菜单" aria-hidden="${open ? "false" : "true"}">
+        <div class="drawer-head">
+          <div>
+            <p class="eyebrow">寻仙问道 · 青石镇</p>
+            <h3>铺中诸事</h3>
+          </div>
+          <button class="drawer-close" type="button" data-action="close-drawer" aria-label="收起菜单">×</button>
+        </div>
+        <div class="drawer-profile">
+          <span class="dp-seal">${h((s.player.name || "沈").slice(0, 1))}</span>
+          <div><b>${h(s.player.name)} · 万灵当铺</b><small>第 ${s.day} 夜 · 铺界第 ${G.shopTier()} 重 · ${h(DATA.realms[s.player.realm].name)}</small></div>
+        </div>
+        <div class="drawer-section">
+          <div class="drawer-section-title"><span>系统</span><span>各归其位</span></div>
+          <button class="drawer-item" type="button" data-action="open-mail">
+            <span class="drawer-icon">信</span>
+            <span class="drawer-item-copy"><b>邮件</b><small>账房、木匠铺与旧人来信</small></span>
+            ${unread ? `<span class="drawer-badge">${unread}</span>` : ""}
+          </button>
+          <button class="drawer-item" type="button" data-action="open-pets">
+            <span class="drawer-icon">宠</span>
+            <span class="drawer-item-copy"><b>灵宠</b><small>${h(pet.def.name)} · ${pet.level} 级 · ${h(pet.def.bonus)}</small></span>
+          </button>
+          <button class="drawer-item" type="button" data-action="open-artifacts">
+            <span class="drawer-icon">器</span>
+            <span class="drawer-item-copy"><b>灵器升级 · 进阶</b><small>铜印、算盘与镇纸</small></span>
+          </button>
+        </div>
+        <div class="drawer-section">
+          <div class="drawer-section-title"><span>设置</span><span>统一入口</span></div>
+          <button class="drawer-item" type="button" data-action="open-settings">
+            <span class="drawer-icon">设</span>
+            <span class="drawer-item-copy"><b>设置</b><small>声音 / 画质 / 账号 / 须知</small></span>
+          </button>
+          <button class="drawer-item" type="button" data-action="open-account">
+            <span class="drawer-icon">档</span>
+            <span class="drawer-item-copy"><b>账号与存档</b><small>双存档、导出与导入</small></span>
+          </button>
+        </div>
+        <div class="drawer-section">
+          <div class="drawer-section-title"><span>铺务</span><span>切换板块</span></div>
+          <button class="drawer-item" type="button" data-view="shop"><span class="drawer-icon">当</span><span class="drawer-item-copy"><b>当铺</b><small>铺面 / 账目 / 夜巡</small></span></button>
+          <button class="drawer-item" type="button" data-view="cultivation"><span class="drawer-icon">修</span><span class="drawer-item-copy"><b>修行</b><small>境界、法门、突破</small></span></button>
+          <button class="drawer-item" type="button" data-view="inventory"><span class="drawer-icon">囊</span><span class="drawer-item-copy"><b>行囊</b><small>旧物与当票</small></span></button>
+          <button class="drawer-item" type="button" data-view="records"><span class="drawer-icon">录</span><span class="drawer-item-copy"><b>手记</b><small>纪事与百章</small></span></button>
+        </div>
+        <div class="drawer-foot">灯要有人添油，账要有人来算。<br />—— 沈望山</div>
+      </aside>`;
+  }
+
+  function closeDrawer() {
+    UI.drawerOpen = false;
+    renderDrawer();
+  }
+
+  function mailModal() {
+    const s = S();
+    const flags = s.flags || {};
+    const read = Array.isArray(flags.mailRead) ? flags.mailRead : [];
+    const claimed = Array.isArray(flags.mailClaimed) ? flags.mailClaimed : [];
+    return modalFrame({
+      title: "邮件",
+      kicker: "铺中诸事 · 来信",
+      sub: "账房、木匠铺与旧人留下的信",
+      body: `<div class="mail-list">${extraData().mails.map((m) => `
+        <article class="mail-item${read.includes(m.id) ? "" : " is-unread"}">
+          <div class="mail-item-head"><b>${h(m.subject)}</b><span>${h(m.sender)} · ${h(m.time)}</span></div>
+          <p>${h(m.body)}</p>
+          <div class="system-meta"><span class="mail-reward">${h(m.reward.stones || 0)} 灵石 · ${h(m.reward.spirit || 0)} 功德</span>
+          ${claimed.includes(m.id) ? '<span class="tag">已领取</span>' : `<button class="btn btn-ghost btn-small" data-action="mail-claim" data-id="${h(m.id)}">领取</button>`}</div>
+        </article>`).join("")}</div>`
+    });
+  }
+
+  function petsModal() {
+    const pet = petView();
+    return modalFrame({
+      title: "灵宠",
+      kicker: "铺中诸事 · 灵宠护主",
+      sub: "灵宠会趴在柜台边，替你看着铺子",
+      body: `<div class="system-grid">${extraData().pets.map((p) => {
+        const active = p.id === pet.def.id;
+        return `<article class="system-card${active ? " is-active" : ""}">
+          <div class="system-card-head"><span class="system-glyph">${h(p.glyph)}</span><div><h4>${h(p.name)}</h4><small>${active ? "当前护主" : "可召唤"}</small></div></div>
+          <p>${h(p.desc)}</p>
+          <div class="system-meta"><span>${h(p.bonus)}</span><span>${active ? "Lv." + pet.level : ""}</span></div>
+          <div class="system-actions">${active
+            ? `<button class="btn btn-primary btn-small" data-action="pet-upgrade">升灵 · ${pet.cost} 灵石</button>`
+            : `<button class="btn btn-ghost btn-small" data-action="pet-select" data-id="${h(p.id)}">召唤</button>`}</div>
+        </article>`;
+      }).join("")}</div>
+      <p class="ledger-note">升级会永久增加灵宠等级；当前版本先接入护主与升级，战斗技能后续再展开。</p>`
+    });
+  }
+
+  function artifactsModal() {
+    const list = artifactView();
+    return modalFrame({
+      title: "灵器升级 · 进阶",
+      kicker: "铺中诸事 · 器",
+      sub: "铜印、算盘与镇纸，各管一门",
+      body: `<div class="system-grid">${list.map((a) => `
+        <article class="system-card">
+          <div class="system-card-head"><span class="system-glyph">${h(a.glyph)}</span><div><h4>${h(a.name)}</h4><small>Lv.${a.level} / ${a.max}</small></div></div>
+          <p>${h(a.desc)}</p>
+          <div class="system-meta"><span>${h(a.statName)} +${a.level}</span><span>${a.level >= a.max ? "已到顶" : a.cost + " 灵石"}</span></div>
+          <div class="system-actions">${a.level >= a.max ? '<span class="tag tag-gold">已进阶</span>' : `<button class="btn btn-ghost btn-small" data-action="artifact-upgrade" data-id="${h(a.id)}">升级 · ${a.cost} 灵石</button>`}</div>
+        </article>`).join("")}</div>
+      <p class="ledger-note">升级会提升对应基础属性：经商 / 眼力 / 气运。</p>`
+    });
+  }
+
+  function settingsModal() {
+    const muted = WLDP.audio ? WLDP.audio.muted() : false;
+    return modalFrame({
+      title: "设置",
+      kicker: "系统 · 统一入口",
+      sub: "声音、画质、账号与说明都在这里",
+      body: `<div class="settings-list">
+        <div class="settings-row"><div><b>声音</b><small>BGM 与点击音效</small></div><button class="btn btn-ghost btn-small" data-action="toggle-audio">${muted ? "已关闭 · 打开" : "已开启 · 关闭"}</button></div>
+        <div class="settings-row"><div><b>帧率与画质</b><small>自动 / 30 / 60 / 120 帧</small></div><button class="btn btn-ghost btn-small" data-action="open-performance">进入</button></div>
+        <div class="settings-row"><div><b>账号与存档</b><small>双存档、导出与导入</small></div><button class="btn btn-ghost btn-small" data-action="open-account">进入</button></div>
+        <div class="settings-row"><div><b>掌柜须知</b><small>三条规矩与操作说明</small></div><button class="btn btn-ghost btn-small" data-action="open-help">翻看</button></div>
+      </div>
+      <p class="ledger-note">设置不再分散在顶栏；顶栏只保留左上角系统菜单。</p>`
+    });
   }
 
   function renderPlayerCard() {
@@ -1063,6 +1236,10 @@
       case "codex-customer": return codexCustomerModal(modal.id);
       case "character": return characterModal(modal.id);
       case "upgrades": return upgradesModal();
+      case "mail": return mailModal();
+      case "pets": return petsModal();
+      case "artifacts": return artifactsModal();
+      case "settings": return settingsModal();
       case "product": return productModal(modal.id);
       case "confirm": return confirmModal(modal);
       case "breakthrough-result": return breakthroughResultModal(modal.payload);
@@ -1947,8 +2124,11 @@
   function returnToTitle() {
     UI.started = false;
     UI.modal = null;
+    UI.drawerOpen = false;
     WLDP.state = null;
     $("game-shell").hidden = true;
+    const drawer = $("drawer-root");
+    if (drawer) drawer.innerHTML = "";
     refreshTitle();
   }
 
@@ -2131,6 +2311,102 @@
         requestCloseModal();
         break;
 
+      case "open-drawer":
+        UI.drawerOpen = true;
+        renderDrawer();
+        break;
+
+      case "close-drawer":
+        closeDrawer();
+        break;
+
+      case "open-mail": {
+        const s = S();
+        const ids = extraData().mails.map((m) => m.id);
+        s.flags.mailRead = Array.from(new Set([].concat(s.flags.mailRead || [], ids)));
+        G.save();
+        UI.drawerOpen = false;
+        UI.modal = { type: "mail" };
+        renderAll();
+        break;
+      }
+
+      case "open-pets":
+        UI.drawerOpen = false;
+        UI.modal = { type: "pets" };
+        renderAll();
+        break;
+
+      case "open-artifacts":
+        UI.drawerOpen = false;
+        UI.modal = { type: "artifacts" };
+        renderAll();
+        break;
+
+      case "open-settings":
+        UI.drawerOpen = false;
+        UI.modal = { type: "settings" };
+        renderAll();
+        break;
+
+      case "mail-claim": {
+        const s = S();
+        const mail = extraData().mails.find((m) => m.id === id);
+        if (!mail) break;
+        s.flags.mailClaimed = Array.isArray(s.flags.mailClaimed) ? s.flags.mailClaimed : [];
+        if (s.flags.mailClaimed.includes(id)) { toast("这封信已经领过了。", "normal"); break; }
+        s.player.stones = (Number(s.player.stones) || 0) + (mail.reward.stones || 0);
+        s.player.spirit = (Number(s.player.spirit) || 0) + (mail.reward.spirit || 0);
+        s.flags.mailClaimed.push(id);
+        WLDP.pushLog(s, "领取了「" + mail.subject + "」：" + (mail.reward.stones || 0) + " 灵石，" + (mail.reward.spirit || 0) + " 功德。", "gain");
+        G.save();
+        toast("已领取：" + (mail.reward.stones || 0) + " 灵石", "gain");
+        renderAll();
+        break;
+      }
+
+      case "pet-select": {
+        const s = S();
+        const pet = extraData().pets.find((p) => p.id === id);
+        if (!pet) break;
+        s.flags.pet = Object.assign({}, s.flags.pet || {}, { id: pet.id });
+        WLDP.pushLog(s, "灵宠「" + pet.name + "」趴到了柜台边。", "normal");
+        G.save();
+        toast("已召唤「" + pet.name + "」", "gain");
+        renderAll();
+        break;
+      }
+
+      case "pet-upgrade": {
+        const s = S();
+        const view = petView();
+        if (s.player.stones < view.cost) { toast("灵石不足，升灵需要 " + view.cost + " 灵石。", "error"); break; }
+        s.player.stones -= view.cost;
+        s.flags.pet.level = view.level + 1;
+        s.player.base.luck = (Number(s.player.base.luck) || 0) + 1;
+        WLDP.pushLog(s, "灵宠「" + view.def.name + "」升至 " + s.flags.pet.level + " 级，气运 +1。", "gain");
+        G.save();
+        toast("灵宠升灵：Lv." + s.flags.pet.level + " · 气运 +1", "gain");
+        renderAll();
+        break;
+      }
+
+      case "artifact-upgrade": {
+        const s = S();
+        const a = artifactView().find((x) => x.id === id);
+        if (!a) break;
+        if (a.level >= a.max) { toast("这件灵器已经进阶到顶了。", "normal"); break; }
+        if (s.player.stones < a.cost) { toast("灵石不足，升级需要 " + a.cost + " 灵石。", "error"); break; }
+        s.player.stones -= a.cost;
+        s.flags.artifacts[id] = a.level + 1;
+        s.player.base[a.stat] = (Number(s.player.base[a.stat]) || 0) + 1;
+        WLDP.pushLog(s, "灵器「" + a.name + "」升至 Lv." + (a.level + 1) + "，" + a.statName + " +1。", "gain");
+        G.save();
+        toast("灵器进阶：Lv." + (a.level + 1) + " · " + a.statName + " +1", "gain");
+        renderAll();
+        break;
+      }
+
       case "open-help":
         UI.modal = { type: "help" };
         renderAll();
@@ -2151,6 +2427,7 @@
 
       case "toggle-audio":
         if (WLDP.audio) WLDP.audio.toggle();
+        if (UI.modal && UI.modal.type === "settings") renderModal();
         break;
 
       case "shop-tab":
@@ -2159,6 +2436,7 @@
         break;
 
       case "open-account":
+        UI.drawerOpen = false;
         UI.modal = { type: "account" };
         renderAll();
         break;
@@ -2825,6 +3103,7 @@
       if (UI.busy) return;
       if (hasState() && S().flags.dead) return;
       UI.view = nav.dataset.view;
+      UI.drawerOpen = false;
       if (UI.modal && !UI.modal.locked) UI.modal = null;
       renderAll();
       const view = document.querySelector("#view");
@@ -2842,6 +3121,7 @@
   function onKeyDown(event) {
     if (event.key === "Escape") {
       if (UI.busy) return;
+      if (UI.drawerOpen) { closeDrawer(); return; }
       if (hasState() && S().battle && S().battle.phase === "active") return;
       if (UI.modal || (hasState() && S().pending)) requestCloseModal();
     }

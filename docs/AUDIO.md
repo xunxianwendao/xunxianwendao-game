@@ -4,7 +4,7 @@
 
 ## BGM
 
-- 文件：`assets/audio/bgm_xunxian.mp3`（兼容旧 WebView；同目录保留 OGG 源）
+- 文件：`assets/audio/bgm_xunxian.mp3`（游戏与 FL Studio 统一使用 MP3）
 - 试听源：`audio-source/bgm_xunxian.wav`
 - MIDI：`audio-source/xunxian_theme.mid`（可直接导入 FL Studio 继续编曲）
 - 时长：约 84.7 秒，无缝循环（8ms 防爆音接缝，不做淡出）
@@ -20,12 +20,12 @@
 
 | 文件 | 触发 |
 | --- | --- |
-| `sfx_tap.wav` | 普通按钮/导航 |
-| `sfx_water.wav` | 客人卡、物品卡 |
-| `sfx_paper.wav` | 返回、关闭、翻页 |
-| `sfx_confirm.wav` | 确认、接客、落锁 |
-| `sfx_error.wav` | 错误提示 |
-| `sfx_coin.wav` | 购买、充值、铜钱 |
+| `sfx_tap.mp3` | 普通按钮/导航 |
+| `sfx_water.mp3` | 客人卡、物品卡 |
+| `sfx_paper.mp3` | 返回、关闭、翻页 |
+| `sfx_confirm.mp3` | 确认、接客、落锁 |
+| `sfx_error.mp3` | 错误提示 |
+| `sfx_coin.mp3` | 购买、充值、铜钱 |
 
 六个音效全部重新合成：普通点击为短木/瓷质感，水波为下行水滴，纸页为高音轻触，确认为古筝二音，错误为低音磬，铜钱为小铜铃。统一由 `js/core/audio.js` 播放；BGM 首次用户手势后启动，右上角「声/音」可静音。
 

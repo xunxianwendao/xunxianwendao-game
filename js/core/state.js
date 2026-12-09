@@ -54,7 +54,11 @@
     volumeOneReady: false,
     volumeOneEnd: false,
     masterTruth: false,
-    debtCleared: false
+    debtCleared: false,
+    mailRead: [],
+    mailClaimed: [],
+    pet: { id: "deng_mao", level: 1 },
+    artifacts: { tong_yin: 1, suan_pan: 1, zhen_zhi: 1 }
   };
 
   const defaultCompanions = {
@@ -236,9 +240,12 @@
     state.monetization = monetization;
 
     state.flags = Object.assign({}, defaultFlags, raw.flags || {});
-    ["storySeen", "eventsSeen"].forEach((key) => {
+    ["storySeen", "eventsSeen", "mailRead", "mailClaimed"].forEach((key) => {
       if (!Array.isArray(state.flags[key])) state.flags[key] = [];
     });
+    state.flags.pet = Object.assign({ id: "deng_mao", level: 1 }, state.flags.pet || {});
+    state.flags.pet.level = U.clamp(Number(state.flags.pet.level) || 1, 1, 20);
+    state.flags.artifacts = Object.assign({ tong_yin: 1, suan_pan: 1, zhen_zhi: 1 }, state.flags.artifacts || {});
     state.tutorial = Object.assign({ active: false, completed: false, skipped: false, step: 0 }, raw.tutorial || {});
     state.tutorial.active = Boolean(state.tutorial.active);
     state.tutorial.completed = Boolean(state.tutorial.completed || state.flags.tutorialSeen);

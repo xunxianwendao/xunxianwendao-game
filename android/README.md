@@ -2,20 +2,20 @@
 
 ## 产物
 
-- 文件：`../寻仙问道_安卓_v1.4.0.apk`
+- 文件：`../寻仙问道_安卓_v1.5.0.apk`
 - 包名：`com.wanling.dangpu`
-- 版本：1.4.0（versionCode 11）
+- 版本：1.5.0（versionCode 12）
 - minSdk：23（Android 6.0+）
 - targetSdk：34
 - 方向：竖屏
 - 壳：原生 Android WebView，加载 `assets/www/index.html`
 - 签名：debug keystore（v1/v2/v3 已验签）
-- SHA-256：`B7B0A96186ABC9C2D07AFC6BC7211FD081448CA1A8C97659AD10BA107E78FB5C`
+- SHA-256：`5F3D50ECF61739683CFB7DF2BEA77ECBC34435F17217EA64DAEB7BAF4384D4FC`
 - 新增：应用式固定界面与底部导航、VfxSmith 青铜印图标、原创 BGM/音效/局部水波、WebGL 3D 铺面、27 秒剧情动画、5 张主人物 + 雨客半写实插画、ink-slash 战斗特效；旧 SVG 与像素小人已删除
 
 ## 安装
 
-1. 把 `寻仙问道_安卓_v1.4.0.apk` 传到 Android 手机。
+1. 把 `寻仙问道_安卓_v1.5.0.apk` 传到 Android 手机。
 2. 用文件管理器打开，允许“安装未知应用”。
 3. 安装后桌面显示「寻仙问道」，点击即玩。
 
@@ -65,8 +65,8 @@ d8 --lib android.jar --min-api 23 --output build/dex \
 zipalign -f 4 app-with-assets.apk app-aligned.apk
 apksigner sign --ks debug.keystore --ks-key-alias androiddebugkey \
   --ks-pass pass:android --key-pass pass:android \
-  --out 寻仙问道_安卓_v1.4.0.apk app-aligned.apk
-apksigner verify --verbose 寻仙问道_安卓_v1.4.0.apk
+  --out 寻仙问道_安卓_v1.5.0.apk app-aligned.apk
+apksigner verify --verbose 寻仙问道_安卓_v1.5.0.apk
 ```
 
 源码目录：
@@ -80,4 +80,5 @@ android/
 ├─ assets/www/        # 最新网页资源副本（含 portraits / shop-scene / cinematic）
 └─ README.md
 ```
+
 

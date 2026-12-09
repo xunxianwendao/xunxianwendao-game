@@ -84,6 +84,11 @@ node tools/serve.js
 - **VfxSmith 像素特效**：arrow / lightning + Studio AI 生成 ink-slash 战斗特效与青铜印应用图标
 - **高分辨率插画立绘**：Pollinations/Flux 生成 5 张主人物 + 雨客，替换上一版被否决的像素小人
 - **应用式界面**：整页锁定不滚动，当铺内分「铺面 / 账目 / 夜巡」三屏，手机底部导航
+- **左上角系统菜单**：三道杠打开独立抽屉；邮件、灵宠、灵器升级进阶、设置分别独立
+- **统一设置入口**：声音 / 帧率画质 / 账号存档 / 掌柜须知都收进「设置」，顶栏不再散放三个按钮
+- **邮件**：新掌柜开张礼、檐角修缮补贴、卷一旧信，可领取灵石与功德
+- **灵宠**：灯猫 / 纸鹤 / 墨狐，可召唤、升灵，升级提升气运
+- **灵器**：万灵铜印 / 旧算盘 / 镇纸，可升级提升经商、眼力、气运
 - **原创古风 BGM**：68 BPM、C# 宫五声音阶（C# D# F# G# A#）、约 84.7 秒无缝循环；**只有纯钢琴和纯古筝**，没有笙箫、雨声、鼓、低音轰鸣或噪声铺底
 - **独立音效**：普通、水波、纸页、确认、错误、铜钱六种
 - **水波点击特效**：所有按钮/卡片点击在指针位置扩散双层水纹
@@ -176,7 +181,7 @@ node tools/serve.js
 │  ├─ smoke-engine.js
 │  └─ payment-platforms.js
 ├─ tools/serve.js
-├─ 寻仙问道_安卓_v1.4.0.apk
+├─ 寻仙问道_安卓_v1.5.0.apk
 ├─ DESIGN.md
 ├─ README.md
 └─ package.json
@@ -375,7 +380,7 @@ effects: {
 
 ![帧率与画质](preview/performance.png)
 
-- 侧栏「帧率」打开设置：
+- 左上角三道杠 →「设置」：
   - 自动：按机型识别
   - 手动：30 / 60 / 120
   - 画质：省电 / 均衡 / 精细
@@ -444,13 +449,13 @@ effects: {
 
 ## Android APK · 安装即玩
 
-- GitHub Release（推荐）：[v1.4.0 · Xunxian-Wendao-v1.4.0.apk](https://github.com/xunxianwendao/xunxianwendao-game/releases/download/v1.4.0/Xunxian-Wendao-v1.4.0.apk)
-- 仓库内文件：[寻仙问道_安卓_v1.4.0.apk](寻仙问道_安卓_v1.4.0.apk)
+- GitHub Release（推荐）：[v1.5.0 · Xunxian-Wendao-v1.5.0.apk](https://github.com/xunxianwendao/xunxianwendao-game/releases/download/v1.5.0/Xunxian-Wendao-v1.5.0.apk)
+- 仓库内文件：[寻仙问道_安卓_v1.5.0.apk](寻仙问道_安卓_v1.5.0.apk)
 - 项目仓库：[xunxianwendao/xunxianwendao-game](https://github.com/xunxianwendao/xunxianwendao-game)
 
 - 包名 `com.wanling.dangpu`，Android 6.0+，竖屏 WebView 壳
 - 已用 debug keystore 做 v1/v2/v3 签名，`apksigner verify` 通过
-- SHA-256：`B7B0A96186ABC9C2D07AFC6BC7211FD081448CA1A8C97659AD10BA107E78FB5C`
+- SHA-256：`5F3D50ECF61739683CFB7DF2BEA77ECBC34435F17217EA64DAEB7BAF4384D4FC`
 - 安装时允许“安装未知应用”；如果白屏，先更新 Android System WebView
 - APK 内的网页资源已从 `android/assets/www/index.html` 做启动验证
 - 详细说明与重新打包步骤见 [android/README.md](android/README.md)
@@ -484,4 +489,5 @@ node tests/payment-platforms.js
 - 机型表原始数据未随包分发；商业版请使用有授权的设备库。
 
 详细玩法公式、案件设计与数值基线见 [DESIGN.md](DESIGN.md)。
+
 

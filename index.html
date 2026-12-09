@@ -42,8 +42,7 @@
         <button class="title-slot-btn" id="btn-slots" data-title-action="slots">账号 · 双存档</button>
         <button class="title-slot-btn" data-action="show-shop">看铺子</button>
         <button class="title-slot-btn" data-action="replay-cinematic">重看入场</button>
-        <button class="title-slot-btn" data-action="open-performance">帧率 / 画质</button>
-        <button class="title-slot-btn" id="btn-audio-title" data-action="toggle-audio">声音：开</button>
+        <button class="title-slot-btn" data-action="open-settings">设置</button>
       </div>
       <p class="title-hint" id="save-hint">尚无旧账 · 此间事，从今夜起</p>
       <p class="title-meta">单机文字修仙 · 当铺经营 · 自动存档</p>
@@ -77,14 +76,15 @@
 
       <div class="side-foot">
         <span class="save-dot"></span><span id="save-state">自动存档中</span>
-        <button class="link-btn" data-action="open-help">掌柜须知</button>
-        <button class="link-btn" data-action="open-account">存档</button>
-        <button class="link-btn" data-action="open-performance">帧率</button>
+        <button class="link-btn" data-action="open-settings">设置</button>
       </div>
     </aside>
 
     <main class="main">
       <header class="topbar">
+        <button class="app-menu-btn" type="button" data-action="open-drawer" aria-label="打开系统菜单" title="系统菜单">
+          <i></i><i></i><i></i>
+        </button>
         <div class="date-block">
           <p class="eyebrow" id="date-eyebrow">青石镇 · 雨夜</p>
           <h2>第 <b id="day-number">1</b> 夜 <span class="date-slash">/</span> <span id="shichen-label">子时</span></h2>
@@ -96,11 +96,6 @@
           <p class="hour-text" id="hour-text"></p>
         </div>
         <div class="resource-row" id="resource-row"></div>
-        <div class="topbar-tools">
-          <button class="icon-btn" data-action="open-account" title="账号与存档" aria-label="账号与存档">档</button>
-          <button class="icon-btn" data-action="open-performance" title="帧率与画质" aria-label="帧率与画质">帧</button>
-          <button class="icon-btn" data-action="toggle-audio" data-audio-label title="关闭声音" aria-label="关闭声音">声</button>
-        </div>
       </header>
       <div class="view" id="view"></div>
     </main>
@@ -123,6 +118,7 @@
 
   <div id="tutorial-root" class="tutorial-root"></div>
   <div id="vfx-root" class="vfx-layer" aria-hidden="true"></div>
+  <div id="drawer-root"></div>
   <div id="modal-root"></div>
   <div id="toast-root" class="toast-root" aria-live="polite"></div>
   <div class="night-curtain" id="night-curtain" aria-hidden="true"><span>落锁 · 收铺</span></div>
@@ -140,6 +136,7 @@
   <script src="js/data/events.js"></script>
   <script src="js/data/story.js"></script>
   <script src="js/data/portraits.js"></script>
+  <script src="js/data/extras.js"></script>
   <script src="js/core/util.js"></script>
   <script src="js/core/state.js"></script>
   <script src="js/core/accounts.js"></script>
