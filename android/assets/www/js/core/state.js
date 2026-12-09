@@ -122,7 +122,7 @@
       companions: JSON.parse(JSON.stringify(defaultCompanions)),
       codex: { items: {}, customers: {}, areas: {} },
       stats: Object.assign({}, defaultStats),
-      flags: Object.assign({}, defaultFlags),
+      flags: JSON.parse(JSON.stringify(defaultFlags)),
       tutorial: { active: false, completed: false, skipped: false, step: 0 },
       monetization: {
         purchased: {},
@@ -239,7 +239,7 @@
     monetization.firstRechargeUsed = Boolean(monetization.firstRechargeUsed);
     state.monetization = monetization;
 
-    state.flags = Object.assign({}, defaultFlags, raw.flags || {});
+    state.flags = JSON.parse(JSON.stringify(Object.assign({}, defaultFlags, raw.flags || {})));
     ["storySeen", "eventsSeen", "mailRead", "mailClaimed"].forEach((key) => {
       if (!Array.isArray(state.flags[key])) state.flags[key] = [];
     });
