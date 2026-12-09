@@ -7,11 +7,11 @@
 - 文件：`assets/audio/bgm_xunxian.mp3`（兼容旧 WebView；同目录保留 OGG 源）
 - 试听源：`audio-source/bgm_xunxian.wav`
 - MIDI：`audio-source/xunxian_theme.mid`（可直接导入 FL Studio 继续编曲）
-- 时长：约 81.8 秒，循环
-- 速度：72 BPM，4/4
-- 调式：D 宫五声音阶（D / E / F# / A / B），A/B 两段主题
-- 配器：古筝主奏、钢琴伴奏与低音、笙作和声、箫作主旋律与回声
-- **没有雨声、鼓、噪声铺底**；纯乐器合成，保留轻混响
+- 时长：约 84.7 秒，无缝循环（8ms 防爆音接缝，不做淡出）
+- 速度：68 BPM，4/4
+- 调式：C# 宫五声音阶（C# / D# / F# / G# / A#），A/B 两段主题
+- 配器：**只有纯钢琴和纯古筝**
+- **没有笙箫、雨声、鼓、低音轰鸣、噪声铺底**；轻混响，无恐怖音效
 - 生成源码：`tools/compose_audio.py`
 
 `audio-source/xunxian_theme.mid` 是同一主题的 MIDI 草稿，可在 FL Studio 里换音色、加混响、重排结构，不会覆盖网页里的成品。

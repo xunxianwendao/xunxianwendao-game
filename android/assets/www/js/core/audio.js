@@ -24,13 +24,20 @@
 
   function ensureBgm() {
     if (bgm || !root.Audio) return null;
-    // MP3 比 OGG 在旧 Android WebView 上更稳；已做响度归一化。
-    bgm = new root.Audio("assets/audio/bgm_xunxian.mp3");
+    // OGG 循环点更干净；不支持 OGG 的旧 WebView 自动回退 MP3。
+    bgm = new root.Audio("assets/audio/bgm_xunxian.ogg");
     bgm.id = "bgm-xunxian";
     bgm.loop = true;
     bgm.preload = "auto";
-    bgm.volume = 0.52;
+    bgm.volume = 0.48;
     bgm.hidden = true;
+    bgm.addEventListener("error", () => {
+      if (bgm && bgm.src.indexOf(".mp3") < 0) {
+        bgm.src = "assets/audio/bgm_xunxian.mp3";
+        bgm.load();
+        if (!muted) bgm.play().catch(() => {});
+      }
+    });
     if (root.document && root.document.body) root.document.body.appendChild(bgm);
     return bgm;
   }
