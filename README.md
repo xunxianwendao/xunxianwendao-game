@@ -15,6 +15,14 @@
 
 > 应用名已改为 **寻仙问道**；故事中的当铺仍叫「万灵当铺」。
 
+## 网页版
+
+直接打开（GitHub Pages 静态站）：
+
+**https://xunxianwendao.github.io/xunxianwendao-game/**
+
+电脑/手机浏览器均可；第一次点击后 BGM 才会启动。网页版与 APK 使用同一套源码和资源。
+
 ## 立即开玩
 
 **方式一：双击 `index.html`**  
