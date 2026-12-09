@@ -21,6 +21,8 @@
 
 **https://xunxianwendao.github.io/xunxianwendao-game/**
 
+![寻仙问道网页版](preview/web-version.png)
+
 电脑/手机浏览器均可；第一次点击后 BGM 才会启动。网页版与 APK 使用同一套源码和资源。
 
 ## 立即开玩
