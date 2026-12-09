@@ -84,7 +84,7 @@ node tools/serve.js
 - **VfxSmith 像素特效**：arrow / lightning + Studio AI 生成 ink-slash 战斗特效与青铜印应用图标
 - **高分辨率插画立绘**：Pollinations/Flux 生成 5 张主人物 + 雨客，替换上一版被否决的像素小人
 - **应用式界面**：整页锁定不滚动，当铺内分「铺面 / 账目 / 夜巡」三屏，手机底部导航
-- **原创古风 BGM**：68 BPM、D 羽五声音阶、约 58 秒循环；另附 MIDI/WAV 源供 FL Studio
+- **原创古风 BGM**：72 BPM、D 宫五声音阶、约 82 秒循环；古筝 / 钢琴 / 笙 / 箫，无雨声、无鼓、无噪声铺底；另附 WAV 源供 FL Studio
 - **独立音效**：普通、水波、纸页、确认、错误、铜钱六种
 - **水波点击特效**：所有按钮/卡片点击在指针位置扩散双层水纹
 - **存档**：自动存档、导出/导入、终局、重开
@@ -176,7 +176,7 @@ node tools/serve.js
 │  ├─ smoke-engine.js
 │  └─ payment-platforms.js
 ├─ tools/serve.js
-├─ 寻仙问道_安卓_v1.2.0.apk
+├─ 寻仙问道_安卓_v1.3.0.apk
 ├─ DESIGN.md
 ├─ README.md
 └─ package.json
@@ -429,7 +429,7 @@ effects: {
 - **应用式固定界面**：`html/body` 锁定视口，不再整页上下滚动；桌面三栏固定，手机改为底部六格导航。
 - **当铺三屏**：铺面 = 3D 铺子 + 老白 + 横向客人卡；账目 = 今夜账目 + 掌柜手记；夜巡 = 舆图。三屏切换，不靠长页面。
 - **新图标**：VfxSmith Studio AI 生成的青铜印 + 云山 + 朱砂日，无文字；已生成 32/64/128/180/192/512 与 Android mipmap。
-- **原创 BGM**：68 BPM、D 羽五声音阶、约 58 秒循环；`audio-source/xunxian_theme.mid` 可直接导入 FL Studio 继续编曲。
+- **原创 BGM**：72 BPM、D 宫五声音阶、约 82 秒循环；古筝 / 钢琴 / 笙 / 箫，无雨声、无鼓、无噪声铺底；`audio-source/bgm_xunxian.wav` 可直接拖进 FL Studio 试听。
 - **音效**：普通、水波、纸页、确认、错误、铜钱六种，统一由 `js/core/audio.js` 播放。
 - **水波点击**：所有按钮/卡片在指针位置扩散金色与朱砂双层水纹。
 - 详细见 [docs/AUDIO.md](docs/AUDIO.md) 与 [assets/icon/README.md](assets/icon/README.md)。
@@ -444,13 +444,13 @@ effects: {
 
 ## Android APK · 安装即玩
 
-- GitHub Release（推荐）：[v1.2.0 · Xunxian-Wendao-v1.2.0.apk](https://github.com/xunxianwendao/xunxianwendao-game/releases/download/v1.2.0/Xunxian-Wendao-v1.2.0.apk)
-- 仓库内文件：[寻仙问道_安卓_v1.2.0.apk](寻仙问道_安卓_v1.2.0.apk)
+- GitHub Release（推荐）：[v1.3.0 · Xunxian-Wendao-v1.3.0.apk](https://github.com/xunxianwendao/xunxianwendao-game/releases/download/v1.3.0/Xunxian-Wendao-v1.3.0.apk)
+- 仓库内文件：[寻仙问道_安卓_v1.3.0.apk](寻仙问道_安卓_v1.3.0.apk)
 - 项目仓库：[xunxianwendao/xunxianwendao-game](https://github.com/xunxianwendao/xunxianwendao-game)
 
 - 包名 `com.wanling.dangpu`，Android 6.0+，竖屏 WebView 壳
 - 已用 debug keystore 做 v1/v2/v3 签名，`apksigner verify` 通过
-- SHA-256：`1C64B9411854BE04C5BF68E5AB9274CDA73FCF00F30E668BB9508CF8C77CAF9B`
+- SHA-256：`D10994333694D128302D5CF201186A42AA702F9CBCF3FD450B62F8BCCE3186D6`
 - 安装时允许“安装未知应用”；如果白屏，先更新 Android System WebView
 - APK 内的网页资源已从 `android/assets/www/index.html` 做启动验证
 - 详细说明与重新打包步骤见 [android/README.md](android/README.md)

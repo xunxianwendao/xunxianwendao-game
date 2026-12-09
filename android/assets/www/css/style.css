@@ -2730,3 +2730,74 @@ body, button, input, select, textarea, .btn, .tag, .eyebrow, .nav-label,
 .cg-text .cg-title { font-size: clamp(24px, 2.6vw, 44px); letter-spacing: .08em; }
 .cg-text .cg-line { font-size: clamp(11px, 1vw, 14px); }
 @media (max-width: 760px) { .cg-text .cg-title { font-size: clamp(21px, 6.2vw, 32px); } }
+
+/* =========================================================
+   圆润化：减少方角、硬边和生硬阴影
+   ========================================================= */
+:root {
+  --soft-radius-sm: 9px;
+  --soft-radius-md: 14px;
+  --soft-radius-lg: 20px;
+  --soft-line: rgba(95, 72, 42, .17);
+  --soft-shadow: 0 7px 22px rgba(48, 33, 17, .055), 0 1px 0 rgba(255,255,255,.35) inset;
+}
+.panel, .shop-hero, .shop-live-panel, .customer-card, .item-card, .codex-card, .area-card,
+.character-card, .realm-hero, .counter-grid, .old-bai, .first-night-guide,
+.modal-card, .modal-screen, .account-card, .settings-card, .tutorial-root, .performance-card {
+  border-radius: var(--soft-radius-md);
+  border-color: var(--soft-line);
+  box-shadow: var(--soft-shadow);
+}
+.shop-hero { border-radius: var(--soft-radius-lg); }
+.shop-live-panel { border-radius: var(--soft-radius-md); overflow: hidden; }
+.customer-card, .item-card, .codex-card, .area-card {
+  border-radius: var(--soft-radius-md);
+  transition: border-color .22s ease, transform .22s ease, box-shadow .22s ease, background .22s ease;
+}
+.customer-card:hover, .item-card:hover, .codex-card:hover, .area-card:hover {
+  border-color: rgba(150, 110, 55, .31);
+  box-shadow: 0 10px 26px rgba(48, 33, 17, .075);
+  transform: translateY(-1px);
+}
+.btn {
+  border-radius: 10px;
+  border-color: var(--soft-line);
+  transition: background .2s ease, border-color .2s ease, color .2s ease, transform .18s ease, box-shadow .2s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn-primary {
+  border-radius: 11px;
+  box-shadow: 0 5px 16px rgba(136, 44, 34, .18);
+}
+.btn-ghost, .btn-quiet, .btn-small { border-radius: 9px; }
+.icon-btn, .title-slot-btn, .link-btn { border-radius: 9px; }
+.tag { border-radius: 999px; border-color: var(--soft-line); }
+.shop-tabs {
+  border-radius: 12px;
+  border-color: var(--soft-line);
+  background: rgba(255,252,244,.38);
+  box-shadow: 0 3px 12px rgba(48,33,17,.035);
+  padding: 4px;
+}
+.shop-tab { border-radius: 8px; }
+.shop-tab.is-active { border-radius: 8px; }
+.nav-item { border-radius: 11px; transition: background .2s ease, color .2s ease, transform .2s ease; }
+.nav-item:hover { background: rgba(178,141,75,.055); }
+.nav-item.is-active { background: rgba(159,53,40,.065); }
+.modal-card { border-radius: var(--soft-radius-lg); box-shadow: 0 22px 70px rgba(20,14,8,.22); overflow: hidden; }
+.modal-screen { border-radius: var(--soft-radius-lg); }
+input, select, textarea, .search-input { border-radius: 9px; }
+.res-chip { border-radius: 9px; }
+.old-bai { border-radius: 12px; }
+.first-night-guide { border-radius: 10px; }
+.area-card .area-head, .area-card .area-foot { border-radius: 9px; }
+.title-actions .btn, .title-utility .title-slot-btn { border-radius: 10px; }
+.tutorial-root { border-radius: 16px; }
+.toast { border-radius: 10px; }
+@media (max-width: 960px) {
+  .sidebar { border-radius: 18px 18px 0 0; }
+  .topbar { border-bottom-color: var(--soft-line); }
+  .shop-tabs { border-radius: 11px; }
+  .modal-card { border-radius: 16px; }
+}
