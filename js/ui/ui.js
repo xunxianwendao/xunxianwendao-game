@@ -319,7 +319,8 @@
       kicker: "系统 · 统一入口",
       sub: "声音、画质、账号与说明都在这里",
       body: `<div class="settings-list">
-        <div class="settings-row"><div><b>声音</b><small>BGM 与点击音效</small></div><button class="btn btn-ghost btn-small" data-action="toggle-audio">${muted ? "已关闭 · 打开" : "已开启 · 关闭"}</button></div>
+        <div class="settings-row"><div><b>背景音乐</b><small>默认关闭；需要时再开</small></div><button class="btn btn-ghost btn-small" data-action="toggle-bgm">${WLDP.audio && WLDP.audio.bgmEnabled() ? "已开启 · 关闭" : "已关闭 · 打开"}</button></div>
+        <div class="settings-row"><div><b>点击音效</b><small>按钮、卡片与水波音</small></div><button class="btn btn-ghost btn-small" data-action="toggle-audio">${muted ? "已关闭 · 打开" : "已开启 · 关闭"}</button></div>
         <div class="settings-row"><div><b>帧率与画质</b><small>自动 / 30 / 60 / 120 帧</small></div><button class="btn btn-ghost btn-small" data-action="open-performance">进入</button></div>
         <div class="settings-row"><div><b>账号与存档</b><small>双存档、导出与导入</small></div><button class="btn btn-ghost btn-small" data-action="open-account">进入</button></div>
         <div class="settings-row"><div><b>掌柜须知</b><small>三条规矩与操作说明</small></div><button class="btn btn-ghost btn-small" data-action="open-help">翻看</button></div>
@@ -2427,6 +2428,11 @@
 
       case "toggle-audio":
         if (WLDP.audio) WLDP.audio.toggle();
+        if (UI.modal && UI.modal.type === "settings") renderModal();
+        break;
+
+      case "toggle-bgm":
+        if (WLDP.audio && WLDP.audio.toggleBgm) WLDP.audio.toggleBgm();
         if (UI.modal && UI.modal.type === "settings") renderModal();
         break;
 
