@@ -450,7 +450,7 @@ effects: {
 
 - 包名 `com.wanling.dangpu`，Android 6.0+，竖屏 WebView 壳
 - 已用 debug keystore 做 v1/v2/v3 签名，`apksigner verify` 通过
-- SHA-256：`D10994333694D128302D5CF201186A42AA702F9CBCF3FD450B62F8BCCE3186D6`
+- SHA-256：`BAE7A3FDFE2C30867B1D93EF944AF789DCAFB269F82108E8E3A7859E64CA0A9F`
 - 安装时允许“安装未知应用”；如果白屏，先更新 Android System WebView
 - APK 内的网页资源已从 `android/assets/www/index.html` 做启动验证
 - 详细说明与重新打包步骤见 [android/README.md](android/README.md)

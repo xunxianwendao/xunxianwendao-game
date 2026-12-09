@@ -2801,3 +2801,20 @@ input, select, textarea, .search-input { border-radius: 9px; }
   .shop-tabs { border-radius: 11px; }
   .modal-card { border-radius: 16px; }
 }
+
+/* 小印章/头像框也做圆角，避免满屏方角 */
+.brand-mark, .nav-glyph, .customer-seal, .offer-glyph, .realm-mark, .codex-glyph,
+.item-glyph, .area-glyph, .old-bai-glyph, .empty-state .glyph, .title-seal {
+  border-radius: 9px;
+}
+.customer-seal, .offer-glyph, .area-glyph { border-radius: 10px; }
+.character-portrait, .story-portrait, .customer-portrait, .intro-portrait, .old-bai-pixel {
+  border-radius: 12px;
+}
+.customer-card .tag, .modal-card .tag { border-radius: 999px; }
+.codex-tabs, .inventory-tabs, .recharge-tabs, .tabs { border-radius: 10px; }
+.codex-tab, .inv-tab, .recharge-tab, .tab { border-radius: 8px; }
+@media (max-width: 760px) {
+  .brand-mark { border-radius: 8px; }
+  .character-portrait, .story-portrait, .customer-portrait, .intro-portrait { border-radius: 10px; }
+}

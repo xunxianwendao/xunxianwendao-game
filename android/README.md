@@ -10,7 +10,7 @@
 - 方向：竖屏
 - 壳：原生 Android WebView，加载 `assets/www/index.html`
 - 签名：debug keystore（v1/v2/v3 已验签）
-- SHA-256：`D10994333694D128302D5CF201186A42AA702F9CBCF3FD450B62F8BCCE3186D6`
+- SHA-256：`BAE7A3FDFE2C30867B1D93EF944AF789DCAFB269F82108E8E3A7859E64CA0A9F`
 - 新增：应用式固定界面与底部导航、VfxSmith 青铜印图标、原创 BGM/音效/局部水波、WebGL 3D 铺面、27 秒剧情动画、5 张主人物 + 雨客半写实插画、ink-slash 战斗特效；旧 SVG 与像素小人已删除
 
 ## 安装
